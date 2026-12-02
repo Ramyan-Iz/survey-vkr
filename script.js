@@ -371,3 +371,26 @@ surveyForm.addEventListener("submit", async (e) => {
     console.error(error);
   }
 });
+// ============================================================
+// ДЕЛИКАТНЫЙ ПАРАЛЛАКС ШАПКИ (отключается при reduced-motion)
+// ============================================================
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!prefersReducedMotion) {
+  const header = document.querySelector(".page-header");
+  let ticking = false;
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        if (header) {
+          const offset = Math.min(window.scrollY * 0.15, 80);
+          header.style.transform = `translateY(${offset}px)`;
+          header.style.opacity = String(Math.max(1 - window.scrollY / 600, 0.4));
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+}
