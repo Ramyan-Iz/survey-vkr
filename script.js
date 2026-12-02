@@ -1,7 +1,7 @@
 // ============================================================
 // ЗАМЕНИ НА СВОЙ URL ИЗ GOOGLE APPS SCRIPT
 // ============================================================
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyof-R6BY-BWUlkQbZM6s3qhTHDIDR15_nLSslQbvtksh8lwJpYSrsqiMoV00CtHaAw/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/ТВОЙ_ID/exec";
 
 // ============================================================
 // ЭЛЛИС: 50 ПУНКТОВ
@@ -130,7 +130,7 @@ const barrierScale = [
 ];
 
 // ============================================================
-// ГЕНЕРАЦИЯ RADIO-ВОПРОСОВ
+// ГЕНЕРАЦИЯ RADIO
 // ============================================================
 function renderScale(containerId, items, prefix, scale) {
   const container = document.getElementById(containerId);
@@ -156,10 +156,9 @@ renderScale("compact-container", compactItems, "compact", compactScale);
 renderScale("barriers-container", barrierItems, "barrier", barrierScale);
 
 // ============================================================
-// АНИМАЦИЯ ПОЯВЛЕНИЯ СЕКЦИЙ
+// ПОЯВЛЕНИЕ СЕКЦИЙ
 // ============================================================
 const sections = document.querySelectorAll('[data-section]');
-
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -167,19 +166,12 @@ const observer = new IntersectionObserver((entries) => {
       observer.unobserve(entry.target);
     }
   });
-}, {
-  threshold: 0.01,
-  rootMargin: '0px 0px 0px 0px'
-});
+}, { threshold: 0.01, rootMargin: '0px 0px 0px 0px' });
 
 sections.forEach(section => observer.observe(section));
-
-// Fallback: через 1.8с все секции видимы
 setTimeout(() => {
   document.querySelectorAll('[data-section]').forEach(s => s.classList.add('is-visible'));
 }, 1800);
-
-// Проверка при загрузке
 window.addEventListener('load', () => {
   document.querySelectorAll('[data-section]').forEach(s => {
     const rect = s.getBoundingClientRect();
@@ -188,18 +180,76 @@ window.addEventListener('load', () => {
 });
 
 // ============================================================
-// ПОЛОСА-ЗЕЛЬЕ ПРИ СКРОЛЛЕ
+// ПОГРУЖЕНИЕ: ГРАДИЕНТ + ЗЕЛЬЕ + ПАРАЛЛАКС
 // ============================================================
-window.addEventListener('scroll', () => {
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Цвета для градиента (небо -> поверхность -> глубина -> дно)
+const colors = [
+  { pos: 0.0,  color: [232, 244, 248] }, // #E8F4F8 — небо
+  { pos: 0.3,  color: [200, 230, 235] }, // поверхность
+  { pos: 0.6,  color: [120, 170, 180] }, // под водой
+  { pos: 0.85, color: [60, 100, 110] },  // глубина
+  { pos: 1.0,  color: [26, 58, 58] }     // #1A3A3A — дно
+];
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+function getBgColor(progress) {
+  for (let i = 0; i < colors.length - 1; i++) {
+    const c1 = colors[i], c2 = colors[i + 1];
+    if (progress >= c1.pos && progress <= c2.pos) {
+      const t = (progress - c1.pos) / (c2.pos - c1.pos);
+      const r = Math.round(lerp(c1.color[0], c2.color[0], t));
+      const g = Math.round(lerp(c1.color[1], c2.color[1], t));
+      const b = Math.round(lerp(c1.color[2], c2.color[2], t));
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+  }
+  return `rgb(26, 58, 58)`;
+}
+
+// Параллакс и градиент
+const layers = document.querySelectorAll('.layer');
+let ticking = false;
+
+function updateScrollEffects() {
   const scrollTop = window.scrollY;
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+
+  // 1. Зелье
   const fill = document.getElementById('potionFill');
-  if (fill) fill.style.height = progress + '%';
-});
+  if (fill) fill.style.height = (progress * 100) + '%';
+
+  // 2. Фон
+  if (!prefersReducedMotion) {
+    document.documentElement.style.setProperty('--bg-dynamic', getBgColor(progress));
+  }
+
+  // 3. Параллакс слоёв
+  if (!prefersReducedMotion) {
+    layers.forEach(layer => {
+      const speed = parseFloat(layer.dataset.speed) || 0.1;
+      const offset = scrollTop * speed;
+      layer.style.transform = `translateY(${offset}px)`;
+    });
+  }
+
+  ticking = false;
+}
+
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    window.requestAnimationFrame(updateScrollEffects);
+    ticking = true;
+  }
+}, { passive: true });
+
+// Инициализация при загрузке
+window.addEventListener('load', updateScrollEffects);
 
 // ============================================================
-// СБОР ДАННЫХ
+// СБОР И ОТПРАВКА
 // ============================================================
 function collectFormData() {
   const form = document.getElementById("surveyForm");
@@ -222,23 +272,18 @@ function collectFormData() {
   return data;
 }
 
-// ============================================================
-// ВАЛИДАЦИЯ
-// ============================================================
 const surveyForm = document.getElementById("surveyForm");
 
-// Обязательные radio-группы
 const requiredRadioGroups = [
   ...ellisItems.map((_, i) => `ellis_${i + 1}`),
   ...compactItems.map((_, i) => `compact_${i + 1}`),
   ...barrierItems.map((_, i) => `barrier_${i + 1}`)
 ];
 
-// Обязательные одиночные поля (email — НЕ включён, он необязателен)
 const requiredFields = [
   "open_response",
   ...Array.from({ length: 15 }, (_, i) => `sentence_${i + 1}`),
-  ...Array.from({ length: 6 }, (_, i) => `expect_${i + 1}`), // включая expect_6
+  ...Array.from({ length: 6 }, (_, i) => `expect_${i + 1}`),
   "gender",
   "age",
   "course",
@@ -274,7 +319,6 @@ function validateForm() {
   const errors = [];
   let firstInvalid = null;
 
-  // 1. Radio-группы
   for (const name of requiredRadioGroups) {
     const checked = surveyForm.querySelector(`input[name="${name}"]:checked`);
     if (!checked) {
@@ -287,7 +331,6 @@ function validateForm() {
     }
   }
 
-  // 2. Одиночные поля
   for (const name of requiredFields) {
     const el = surveyForm.querySelector(`[name="${name}"]`);
     if (!el) continue;
@@ -310,7 +353,6 @@ function validateForm() {
     }
   }
 
-  // 3. Email — необязателен, но если заполнен — проверить формат
   const emailEl = surveyForm.querySelector('[name="email"]');
   if (emailEl && emailEl.value.trim() !== "") {
     const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -324,9 +366,6 @@ function validateForm() {
   return { valid: errors.length === 0, errors, firstInvalid };
 }
 
-// ============================================================
-// ОТПРАВКА
-// ============================================================
 surveyForm.addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -371,26 +410,3 @@ surveyForm.addEventListener("submit", async (e) => {
     console.error(error);
   }
 });
-// ============================================================
-// ДЕЛИКАТНЫЙ ПАРАЛЛАКС ШАПКИ (отключается при reduced-motion)
-// ============================================================
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-if (!prefersReducedMotion) {
-  const header = document.querySelector(".page-header");
-  let ticking = false;
-
-  window.addEventListener("scroll", () => {
-    if (!ticking) {
-      window.requestAnimationFrame(() => {
-        if (header) {
-          const offset = Math.min(window.scrollY * 0.15, 80);
-          header.style.transform = `translateY(${offset}px)`;
-          header.style.opacity = String(Math.max(1 - window.scrollY / 600, 0.4));
-        }
-        ticking = false;
-      });
-      ticking = true;
-    }
-  }, { passive: true });
-}
