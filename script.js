@@ -1,7 +1,7 @@
 // ============================================================
 // ЗАМЕНИ НА СВОЙ URL ИЗ GOOGLE APPS SCRIPT
 // ============================================================
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/ТВОЙ_ID/exec";
+const APPS_SCRIPT_URL = "https://docs.google.com/spreadsheets/d/1C-5dJ2IIfFwfuSp9XT7CecH8Y_Z8mJBqka081WoS2_w/edit?usp=sharing";
 
 // ============================================================
 // ЭЛЛИС: 50 ПУНКТОВ
@@ -157,7 +157,6 @@ renderScale("barriers-container", barrierItems, "barrier", barrierScale);
 
 // ============================================================
 // АНИМАЦИЯ ПОЯВЛЕНИЯ СЕКЦИЙ
-// ИСПРАВЛЕНО: threshold 0.01, rootMargin 0px, fallback, проверка при load
 // ============================================================
 const sections = document.querySelectorAll('[data-section]');
 
@@ -175,12 +174,12 @@ const observer = new IntersectionObserver((entries) => {
 
 sections.forEach(section => observer.observe(section));
 
-// Fallback: через 1.8с все секции видимы, даже если observer проспал
+// Fallback: через 1.8с все секции видимы
 setTimeout(() => {
   document.querySelectorAll('[data-section]').forEach(s => s.classList.add('is-visible'));
 }, 1800);
 
-// Проверка при загрузке — если секция уже в зоне видимости
+// Проверка при загрузке
 window.addEventListener('load', () => {
   document.querySelectorAll('[data-section]').forEach(s => {
     const rect = s.getBoundingClientRect();
@@ -189,7 +188,7 @@ window.addEventListener('load', () => {
 });
 
 // ============================================================
-// ПОЛОСА-ЗЕЛЬЕ ПРИ СКРОЛЛЕ (вертикальный прогресс)
+// ПОЛОСА-ЗЕЛЬЕ ПРИ СКРОЛЛЕ
 // ============================================================
 window.addEventListener('scroll', () => {
   const scrollTop = window.scrollY;
@@ -200,7 +199,7 @@ window.addEventListener('scroll', () => {
 });
 
 // ============================================================
-// СБОР И ОТПРАВКА ДАННЫХ
+// СБОР ДАННЫХ
 // ============================================================
 function collectFormData() {
   const form = document.getElementById("surveyForm");
@@ -223,8 +222,126 @@ function collectFormData() {
   return data;
 }
 
-document.getElementById("surveyForm").addEventListener("submit", async (e) => {
+// ============================================================
+// ВАЛИДАЦИЯ
+// ============================================================
+const surveyForm = document.getElementById("surveyForm");
+
+// Обязательные radio-группы
+const requiredRadioGroups = [
+  ...ellisItems.map((_, i) => `ellis_${i + 1}`),
+  ...compactItems.map((_, i) => `compact_${i + 1}`),
+  ...barrierItems.map((_, i) => `barrier_${i + 1}`)
+];
+
+// Обязательные одиночные поля (email — НЕ включён, он необязателен)
+const requiredFields = [
+  "open_response",
+  ...Array.from({ length: 15 }, (_, i) => `sentence_${i + 1}`),
+  ...Array.from({ length: 6 }, (_, i) => `expect_${i + 1}`), // включая expect_6
+  "gender",
+  "age",
+  "course",
+  "direction",
+  "prev_experience",
+  "consent"
+];
+
+function clearErrors() {
+  surveyForm.querySelectorAll(".field-error").forEach(el => el.classList.remove("field-error"));
+  surveyForm.querySelectorAll(".error-message").forEach(el => el.remove());
+  surveyForm.querySelectorAll(".question.has-error").forEach(el => el.classList.remove("has-error"));
+}
+
+function showError(message) {
+  const box = document.createElement("div");
+  box.className = "error-message";
+  box.textContent = message;
+  box.style.cssText = `
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: #FBEAEA;
+    border: 1px solid #E5B4B4;
+    border-radius: 8px;
+    color: #8A3A3A;
+    font-size: 0.875rem;
+  `;
+  surveyForm.querySelector(".submit").before(box);
+}
+
+function validateForm() {
+  clearErrors();
+  const errors = [];
+  let firstInvalid = null;
+
+  // 1. Radio-группы
+  for (const name of requiredRadioGroups) {
+    const checked = surveyForm.querySelector(`input[name="${name}"]:checked`);
+    if (!checked) {
+      errors.push(name);
+      const question = surveyForm.querySelector(`.question[data-name="${name}"]`);
+      if (question) {
+        question.classList.add("has-error");
+        if (!firstInvalid) firstInvalid = question;
+      }
+    }
+  }
+
+  // 2. Одиночные поля
+  for (const name of requiredFields) {
+    const el = surveyForm.querySelector(`[name="${name}"]`);
+    if (!el) continue;
+
+    if (el.type === "checkbox") {
+      if (!el.checked) {
+        errors.push(name);
+        const wrapper = el.closest(".check") || el;
+        wrapper.classList.add("field-error");
+        if (!firstInvalid) firstInvalid = wrapper;
+      }
+      continue;
+    }
+
+    const value = (el.value || "").trim();
+    if (!value) {
+      errors.push(name);
+      el.classList.add("field-error");
+      if (!firstInvalid) firstInvalid = el;
+    }
+  }
+
+  // 3. Email — необязателен, но если заполнен — проверить формат
+  const emailEl = surveyForm.querySelector('[name="email"]');
+  if (emailEl && emailEl.value.trim() !== "") {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!re.test(emailEl.value.trim())) {
+      errors.push("email");
+      emailEl.classList.add("field-error");
+      if (!firstInvalid) firstInvalid = emailEl;
+    }
+  }
+
+  return { valid: errors.length === 0, errors, firstInvalid };
+}
+
+// ============================================================
+// ОТПРАВКА
+// ============================================================
+surveyForm.addEventListener("submit", async (e) => {
   e.preventDefault();
+
+  const { valid, errors, firstInvalid } = validateForm();
+
+  if (!valid) {
+    showError(`Пожалуйста, заполните все обязательные поля. Пропущено: ${errors.length}.`);
+    if (firstInvalid) {
+      firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+      const radio = firstInvalid.querySelector?.('input[type="radio"]');
+      if (radio) radio.focus({ preventScroll: true });
+      else firstInvalid.focus?.({ preventScroll: true });
+    }
+    return;
+  }
 
   const data = collectFormData();
   const submitBtn = e.target.querySelector(".submit");
