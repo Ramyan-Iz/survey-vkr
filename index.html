@@ -8,10 +8,47 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
 </head>
 <body>
 
-  <!-- Полоса-зелье справа (вертикальный прогресс) -->
+  <!-- ФОНОВЫЕ СЛОИ: ПОГРУЖЕНИЕ -->
+  <div class="ocean-bg" aria-hidden="true">
+    <div class="layer layer-sky" data-speed="0.04">
+      <img src="assets/sun.png" class="el sun" alt="">
+      <img src="assets/cloud-1.png" class="el cloud-1" alt="">
+      <img src="assets/cloud-2.png" class="el cloud-2" alt="">
+      <img src="assets/bird.png" class="el bird" alt="">
+      <img src="assets/plane.png" class="el plane" alt="">
+      <img src="assets/house.png" class="el house" alt="">
+    </div>
+    <div class="layer layer-surface" data-speed="0.09">
+      <img src="assets/boat.png" class="el boat" alt="">
+      <img src="assets/drop.png" class="el drop" alt="">
+    </div>
+    <div class="layer layer-underwater" data-speed="0.14">
+      <img src="assets/fish-1.png" class="el fish-1" alt="">
+      <img src="assets/fish-2.png" class="el fish-2" alt="">
+      <img src="assets/fish-3.png" class="el fish-3" alt="">
+      <img src="assets/turtle.png" class="el turtle" alt="">
+      <img src="assets/bubble-1.png" class="el bubble-1" alt="">
+      <img src="assets/bubble-2.png" class="el bubble-2" alt="">
+    </div>
+    <div class="layer layer-deep" data-speed="0.19">
+      <img src="assets/ray.png" class="el ray" alt="">
+      <img src="assets/pufferfish.png" class="el pufferfish" alt="">
+      <img src="assets/shark.png" class="el shark" alt="">
+    </div>
+    <div class="layer layer-seabed" data-speed="0.24">
+      <img src="assets/anchor.png" class="el anchor" alt="">
+      <img src="assets/shipwreck.png" class="el shipwreck" alt="">
+      <img src="assets/coral-1.png" class="el coral-1" alt="">
+      <img src="assets/coral-2.png" class="el coral-2" alt="">
+      <img src="assets/coral-3.png" class="el coral-3" alt="">
+    </div>
+  </div>
+
+  <!-- ПОЛОСА-ЗЕЛЬЕ -->
   <div class="potion-rail" aria-hidden="true">
     <div class="potion-fill" id="potionFill"></div>
   </div>
@@ -72,66 +109,21 @@
 
         <p class="hint">Закончите предложения. Нет правильных или неправильных ответов — напишите первое, что приходит в голову.</p>
 
-        <div class="field">
-          <label class="label" for="sentence_1">1. Когда я думаю о том, чтобы пойти к психологу, я чувствую...</label>
-          <input type="text" id="sentence_1" name="sentence_1" placeholder="...">
-        </div>
-        <div class="field">
-          <label class="label" for="sentence_2">2. Самое трудное в моей ситуации — это...</label>
-          <input type="text" id="sentence_2" name="sentence_2" placeholder="...">
-        </div>
-        <div class="field">
-          <label class="label" for="sentence_3">3. Я бы хотел(а), чтобы психолог...</label>
-          <input type="text" id="sentence_3" name="sentence_3" placeholder="...">
-        </div>
-        <div class="field">
-          <label class="label" for="sentence_4">4. Если бы я мог(ла) изменить одну вещь в своей жизни прямо сейчас, это было бы...</label>
-          <input type="text" id="sentence_4" name="sentence_4" placeholder="...">
-        </div>
-        <div class="field">
-          <label class="label" for="sentence_5">5. Я не могу справиться с...</label>
-          <input type="text" id="sentence_5" name="sentence_5" placeholder="...">
-        </div>
-        <div class="field">
-          <label class="label" for="sentence_6">6. Больше всего меня беспокоит...</label>
-          <input type="text" id="sentence_6" name="sentence_6" placeholder="...">
-        </div>
-        <div class="field">
-          <label class="label" for="sentence_7">7. Я боюсь, что...</label>
-          <input type="text" id="sentence_7" name="sentence_7" placeholder="...">
-        </div>
-        <div class="field">
-          <label class="label" for="sentence_8">8. Я бы никогда не обратился(ась) к психологу, если бы...</label>
-          <input type="text" id="sentence_8" name="sentence_8" placeholder="...">
-        </div>
-        <div class="field">
-          <label class="label" for="sentence_9">9. Моя главная проблема в том, что...</label>
-          <input type="text" id="sentence_9" name="sentence_9" placeholder="...">
-        </div>
-        <div class="field">
-          <label class="label" for="sentence_10">10. Я чувствую себя лучше, когда...</label>
-          <input type="text" id="sentence_10" name="sentence_10" placeholder="...">
-        </div>
-        <div class="field">
-          <label class="label" for="sentence_11">11. Я злюсь, когда...</label>
-          <input type="text" id="sentence_11" name="sentence_11" placeholder="...">
-        </div>
-        <div class="field">
-          <label class="label" for="sentence_12">12. Я не понимаю, почему...</label>
-          <input type="text" id="sentence_12" name="sentence_12" placeholder="...">
-        </div>
-        <div class="field">
-          <label class="label" for="sentence_13">13. Если бы я рассказал(а) всё честно, я бы сказал(а)...</label>
-          <input type="text" id="sentence_13" name="sentence_13" placeholder="...">
-        </div>
-        <div class="field">
-          <label class="label" for="sentence_14">14. Я хочу, чтобы кто-то помог мне...</label>
-          <input type="text" id="sentence_14" name="sentence_14" placeholder="...">
-        </div>
-        <div class="field">
-          <label class="label" for="sentence_15">15. Самое сложное для меня — это...</label>
-          <input type="text" id="sentence_15" name="sentence_15" placeholder="...">
-        </div>
+        <div class="field"><label class="label" for="sentence_1">1. Когда я думаю о том, чтобы пойти к психологу, я чувствую...</label><input type="text" id="sentence_1" name="sentence_1" placeholder="..."></div>
+        <div class="field"><label class="label" for="sentence_2">2. Самое трудное в моей ситуации — это...</label><input type="text" id="sentence_2" name="sentence_2" placeholder="..."></div>
+        <div class="field"><label class="label" for="sentence_3">3. Я бы хотел(а), чтобы психолог...</label><input type="text" id="sentence_3" name="sentence_3" placeholder="..."></div>
+        <div class="field"><label class="label" for="sentence_4">4. Если бы я мог(ла) изменить одну вещь в своей жизни прямо сейчас, это было бы...</label><input type="text" id="sentence_4" name="sentence_4" placeholder="..."></div>
+        <div class="field"><label class="label" for="sentence_5">5. Я не могу справиться с...</label><input type="text" id="sentence_5" name="sentence_5" placeholder="..."></div>
+        <div class="field"><label class="label" for="sentence_6">6. Больше всего меня беспокоит...</label><input type="text" id="sentence_6" name="sentence_6" placeholder="..."></div>
+        <div class="field"><label class="label" for="sentence_7">7. Я боюсь, что...</label><input type="text" id="sentence_7" name="sentence_7" placeholder="..."></div>
+        <div class="field"><label class="label" for="sentence_8">8. Я бы никогда не обратился(ась) к психологу, если бы...</label><input type="text" id="sentence_8" name="sentence_8" placeholder="..."></div>
+        <div class="field"><label class="label" for="sentence_9">9. Моя главная проблема в том, что...</label><input type="text" id="sentence_9" name="sentence_9" placeholder="..."></div>
+        <div class="field"><label class="label" for="sentence_10">10. Я чувствую себя лучше, когда...</label><input type="text" id="sentence_10" name="sentence_10" placeholder="..."></div>
+        <div class="field"><label class="label" for="sentence_11">11. Я злюсь, когда...</label><input type="text" id="sentence_11" name="sentence_11" placeholder="..."></div>
+        <div class="field"><label class="label" for="sentence_12">12. Я не понимаю, почему...</label><input type="text" id="sentence_12" name="sentence_12" placeholder="..."></div>
+        <div class="field"><label class="label" for="sentence_13">13. Если бы я рассказал(а) всё честно, я бы сказал(а)...</label><input type="text" id="sentence_13" name="sentence_13" placeholder="..."></div>
+        <div class="field"><label class="label" for="sentence_14">14. Я хочу, чтобы кто-то помог мне...</label><input type="text" id="sentence_14" name="sentence_14" placeholder="..."></div>
+        <div class="field"><label class="label" for="sentence_15">15. Самое сложное для меня — это...</label><input type="text" id="sentence_15" name="sentence_15" placeholder="..."></div>
       </section>
 
       <!-- 05 · Ожидания -->
@@ -142,50 +134,12 @@
         </div>
         <p class="hint">Если бы вы пришли на консультацию, что для вас было бы самым важным? Ранжируйте (1 — самое важное, 6 — наименее важное).</p>
 
-        <div class="field">
-          <label class="label" for="expect_1">1. Чтобы меня выслушали и поняли (эмоциональная поддержка)</label>
-          <select id="expect_1" name="expect_1">
-            <option value="">Выберите ранг...</option>
-            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
-            <option value="4">4</option><option value="5">5</option><option value="6">6</option>
-          </select>
-        </div>
-        <div class="field">
-          <label class="label" for="expect_2">2. Чтобы помогли разобраться, что со мной происходит (анализ и понимание)</label>
-          <select id="expect_2" name="expect_2">
-            <option value="">Выберите ранг...</option>
-            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
-            <option value="4">4</option><option value="5">5</option><option value="6">6</option>
-          </select>
-        </div>
-        <div class="field">
-          <label class="label" for="expect_3">3. Чтобы дали конкретные советы или план действий (рекомендации)</label>
-          <select id="expect_3" name="expect_3">
-            <option value="">Выберите ранг...</option>
-            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
-            <option value="4">4</option><option value="5">5</option><option value="6">6</option>
-          </select>
-        </div>
-        <div class="field">
-          <label class="label" for="expect_4">4. Чтобы научили справляться с тревогой/стрессом (формирование навыков)</label>
-          <select id="expect_4" name="expect_4">
-            <option value="">Выберите ранг...</option>
-            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
-            <option value="4">4</option><option value="5">5</option><option value="6">6</option>
-          </select>
-        </div>
-        <div class="field">
-          <label class="label" for="expect_5">5. Чтобы помогли изменить поведение другого человека (преподавателя, родителя, партнёра)</label>
-          <select id="expect_5" name="expect_5">
-            <option value="">Выберите ранг...</option>
-            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
-            <option value="4">4</option><option value="5">5</option><option value="6">6</option>
-          </select>
-        </div>
-        <div class="field">
-          <label class="label" for="expect_6">6. Свой вариант</label>
-          <input type="text" id="expect_6" name="expect_6" placeholder="Ваш вариант...">
-        </div>
+        <div class="field"><label class="label" for="expect_1">1. Чтобы меня выслушали и поняли (эмоциональная поддержка)</label><select id="expect_1" name="expect_1"><option value="">Выберите ранг...</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+        <div class="field"><label class="label" for="expect_2">2. Чтобы помогли разобраться, что со мной происходит (анализ и понимание)</label><select id="expect_2" name="expect_2"><option value="">Выберите ранг...</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+        <div class="field"><label class="label" for="expect_3">3. Чтобы дали конкретные советы или план действий (рекомендации)</label><select id="expect_3" name="expect_3"><option value="">Выберите ранг...</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+        <div class="field"><label class="label" for="expect_4">4. Чтобы научили справляться с тревогой/стрессом (формирование навыков)</label><select id="expect_4" name="expect_4"><option value="">Выберите ранг...</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+        <div class="field"><label class="label" for="expect_5">5. Чтобы помогли изменить поведение другого человека (преподавателя, родителя, партнёра)</label><select id="expect_5" name="expect_5"><option value="">Выберите ранг...</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+        <div class="field"><label class="label" for="expect_6">6. Свой вариант</label><input type="text" id="expect_6" name="expect_6" placeholder="Ваш вариант..."></div>
       </section>
 
       <!-- 06 · Барьеры -->
@@ -205,39 +159,11 @@
           <h2 class="section-title">Немного о вас</h2>
         </div>
 
-        <div class="field">
-          <label class="label" for="gender">Пол</label>
-          <select id="gender" name="gender">
-            <option value="">Выберите...</option>
-            <option value="male">М</option>
-            <option value="female">Ж</option>
-          </select>
-        </div>
-        <div class="field">
-          <label class="label" for="age">Возраст</label>
-          <input type="number" id="age" name="age" min="16" max="60" placeholder="Лет">
-        </div>
-        <div class="field">
-          <label class="label" for="course">Курс</label>
-          <input type="number" id="course" name="course" min="1" max="6" placeholder="Курс">
-        </div>
-        <div class="field">
-          <label class="label" for="direction">Направление подготовки</label>
-          <select id="direction" name="direction">
-            <option value="">Выберите...</option>
-            <option value="humanities">Гуманитарное</option>
-            <option value="tech">Техническое/естественно-научное</option>
-            <option value="other">Другое</option>
-          </select>
-        </div>
-        <div class="field">
-          <label class="label" for="prev_experience">Ранее обращались к психологу</label>
-          <select id="prev_experience" name="prev_experience">
-            <option value="">Выберите...</option>
-            <option value="yes">Да</option>
-            <option value="no">Нет</option>
-          </select>
-        </div>
+        <div class="field"><label class="label" for="gender">Пол</label><select id="gender" name="gender"><option value="">Выберите...</option><option value="male">М</option><option value="female">Ж</option></select></div>
+        <div class="field"><label class="label" for="age">Возраст</label><input type="number" id="age" name="age" min="16" max="60" placeholder="Лет"></div>
+        <div class="field"><label class="label" for="course">Курс</label><input type="number" id="course" name="course" min="1" max="6" placeholder="Курс"></div>
+        <div class="field"><label class="label" for="direction">Направление подготовки</label><select id="direction" name="direction"><option value="">Выберите...</option><option value="humanities">Гуманитарное</option><option value="tech">Техническое/естественно-научное</option><option value="other">Другое</option></select></div>
+        <div class="field"><label class="label" for="prev_experience">Ранее обращались к психологу</label><select id="prev_experience" name="prev_experience"><option value="">Выберите...</option><option value="yes">Да</option><option value="no">Нет</option></select></div>
       </section>
 
       <!-- 08 · Почта -->
@@ -253,14 +179,12 @@
         </div>
       </section>
 
-      <!-- Кнопка -->
       <button type="submit" class="submit">
         <span>Отправить</span>
         <span class="submit-arrow" aria-hidden="true">→</span>
       </button>
 
       <p class="footnote">Если вам тяжело — вы можете обратиться в психологическую службу вуза напрямую. Это не заменяет помощь.</p>
-
     </form>
   </main>
 
