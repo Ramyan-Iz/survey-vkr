@@ -480,3 +480,31 @@ button:focus-visible {
     transform: none;
   }
 }
+/* ============================================
+   Ошибки валидации
+   ============================================ */
+.field-error,
+.question.has-error input[type="text"],
+.question.has-error textarea,
+.question.has-error select {
+  border-color: #C97B7B !important;
+  box-shadow: 0 0 0 3px rgba(201, 123, 123, 0.15) !important;
+}
+
+.question.has-error {
+  padding: 12px;
+  margin-left: -12px;
+  margin-right: -12px;
+  background: #FDF6F6;
+  border-radius: 8px;
+  border-bottom-color: transparent;
+}
+
+.question.has-error p {
+  color: #8A3A3A;
+}
+
+.check.field-error .check-box {
+  border-color: #C97B7B;
+  box-shadow: 0 0 0 3px rgba(201, 123, 123, 0.15);
+}
