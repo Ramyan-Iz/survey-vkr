@@ -1,34 +1,60 @@
-/* ============================================
-   Переменные
-   ============================================ */
+/* ============================================================
+   ПЕРЕМЕННЫЕ
+   ============================================================ */
 :root {
-  --bg: #F7F5F0;
+  /* Палитра */
+  --bg: #F4F1EA;
+  --bg-warm: #EFEAE0;
   --surface: #FFFFFF;
+  --surface-glass: rgba(255, 255, 255, 0.72);
   --text: #1C1C1E;
+  --text-soft: #3A3A3E;
   --text-muted: #6B6B70;
   --accent: #5B6B5A;
+  --accent-deep: #44523F;
+  --accent-light: #8FA38C;
   --accent-soft: rgba(91, 107, 90, 0.08);
+  --accent-glow: rgba(91, 107, 90, 0.18);
   --line: #E3E0DA;
   --line-strong: #CFCBC4;
   --num: #B0ADA7;
+  --sand: #D9CBB5;
+  --error: #B86B6B;
+  --error-soft: #FBEAEA;
 
-  --font-display: 'Manrope', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  /* Типографика */
+  --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
 
+  /* Отступы */
   --space-xs: 0.5rem;
   --space-sm: 1rem;
   --space-md: 1.5rem;
   --space-lg: 2.5rem;
   --space-xl: 4rem;
+  --space-2xl: 6rem;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.04);
+  /* Скругления */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  /* Тени */
+  --shadow-soft: 0 2px 12px rgba(28, 28, 30, 0.04);
+  --shadow-lift: 0 8px 28px rgba(28, 28, 30, 0.08);
+  --shadow-glow: 0 0 0 4px var(--accent-glow);
+
+  /* Анимации */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.2s;
+  --dur-mid: 0.45s;
+  --dur-slow: 0.8s;
 }
 
-/* ============================================
-   Сброс и база
-   ============================================ */
+/* ============================================================
+   СБРОС И БАЗА
+   ============================================================ */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -38,6 +64,8 @@
 html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -46,22 +74,65 @@ body {
   color: var(--text);
   line-height: 1.6;
   min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
 }
 
-/* ============================================
-   Полоса-зелье справа (вертикальный прогресс)
-   ============================================ */
+/* Тёплое свечение сверху + зерно */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(217, 203, 181, 0.45), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(91, 107, 90, 0.06), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: multiply;
+}
+
+/* Выделение */
+::selection {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+/* Скроллбар (десктоп) */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: var(--accent-light);
+    border-radius: 100px;
+    border: 3px solid var(--bg);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+}
+
+/* ============================================================
+   ПОЛОСА-ЗЕЛЬЕ СПРАВА
+   ============================================================ */
 .potion-rail {
   position: fixed;
   top: 0;
-  right: 12px;
+  right: 16px;
   width: 6px;
   height: 100vh;
-  background: rgba(227, 224, 218, 0.5);
+  background: rgba(227, 224, 218, 0.6);
   border-radius: 100px;
   overflow: hidden;
   z-index: 90;
   pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
 }
 
 .potion-fill {
@@ -70,103 +141,174 @@ body {
   left: 0;
   width: 100%;
   height: 0%;
-  background: linear-gradient(to top, #4A5A49, #5B6B5A 60%, #7A8B78);
+  background: linear-gradient(to top,
+    var(--accent-deep) 0%,
+    var(--accent) 45%,
+    var(--accent-light) 100%);
   border-radius: 100px;
-  transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: 0 0 12px rgba(91, 107, 90, 0.5);
+  transition: height 0.5s var(--ease-out);
+  box-shadow: 0 0 16px var(--accent-glow);
 }
 
-/* «Пузырь» на верхушке заливки */
+/* Пузырёк на верхушке */
 .potion-fill::after {
   content: '';
   position: absolute;
-  top: -6px;
+  top: -8px;
   left: 50%;
   transform: translateX(-50%);
-  width: 14px;
-  height: 14px;
-  background: radial-gradient(circle, rgba(122, 139, 120, 0.9), transparent 70%);
+  width: 18px;
+  height: 18px;
+  background: radial-gradient(circle at 35% 35%,
+    rgba(255, 255, 255, 0.9),
+    rgba(143, 163, 140, 0.85) 40%,
+    rgba(91, 107, 90, 0.4) 70%,
+    transparent 75%);
   border-radius: 50%;
-  filter: blur(2px);
+  filter: blur(1px);
+  animation: bubbleFloat 4s ease-in-out infinite;
+}
+
+@keyframes bubbleFloat {
+  0%, 100% { transform: translateX(-50%) translateY(0) scale(1); opacity: 0.9; }
+  50% { transform: translateX(-50%) translateY(-4px) scale(1.08); opacity: 1; }
 }
 
 @media (max-width: 480px) {
   .potion-rail {
     right: 6px;
-    width: 4px;
+    width: 3px;
+  }
+  .potion-fill::after {
+    width: 12px;
+    height: 12px;
+    top: -5px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .potion-fill {
-    transition: none;
-  }
-}
-
-/* ============================================
-   Страница
-   ============================================ */
+/* ============================================================
+   СТРАНИЦА
+   ============================================================ */
 .page {
-  max-width: 640px;
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-md) var(--space-xl);
+  padding: var(--space-2xl) var(--space-md) var(--space-2xl);
 }
 
 @media (min-width: 768px) {
   .page {
-    padding: var(--space-xl) var(--space-lg);
+    max-width: 720px;
+    padding: var(--space-2xl) var(--space-lg);
   }
 }
 
-/* ============================================
-   Шапка
-   ============================================ */
+@media (min-width: 1200px) {
+  .page {
+    max-width: 760px;
+  }
+}
+
+/* ============================================================
+   ШАПКА
+   ============================================================ */
 .page-header {
-  margin-bottom: var(--space-xl);
+  margin-bottom: var(--space-2xl);
   opacity: 0;
-  animation: fadeUp 0.7s ease forwards;
+  animation: headerIn 1s var(--ease-out) 0.1s forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes headerIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .eyebrow {
-  font-family: var(--font-body);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-size: 0.6875rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--accent);
   margin-bottom: var(--space-md);
+  padding: 0.375rem 0.875rem;
+  background: var(--accent-soft);
+  border: 1px solid rgba(91, 107, 90, 0.15);
+  border-radius: 100px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+  animation: pulseDot 2.5s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.85); }
 }
 
 .display {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-size: clamp(2.25rem, 6.5vw, 3.75rem);
   font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  color: var(--text);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   margin-bottom: var(--space-md);
+  text-wrap: balance;
+  background: linear-gradient(135deg, var(--text) 0%, var(--accent-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .lede {
-  font-size: 1rem;
+  font-size: 1.0625rem;
   color: var(--text-muted);
-  max-width: 48ch;
+  max-width: 52ch;
+  line-height: 1.65;
 }
 
-/* ============================================
-   Секции
-   ============================================ */
+/* ============================================================
+   СЕКЦИИ
+   ============================================================ */
 .section {
+  position: relative;
   padding: var(--space-lg) 0;
-  border-top: 1px solid var(--line);
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transform: translateY(28px) scale(0.985);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
 }
 
 .section.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+}
+
+/* Прорисовывающийся разделитель */
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1px;
+  width: 0;
+  background: linear-gradient(to right, var(--line-strong), transparent);
+  transition: width 1s var(--ease-out) 0.2s;
+}
+
+.section.is-visible::before {
+  width: 100%;
 }
 
 .section-head {
@@ -177,41 +319,56 @@ body {
 }
 
 .section-num {
-  font-family: var(--font-body);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 0.5rem;
   font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--num);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 100px;
   font-variant-numeric: tabular-nums;
+  box-shadow: var(--shadow-soft);
+  flex-shrink: 0;
 }
 
 .section-title {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--text);
 }
 
 .hint {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--text-muted);
   margin-bottom: var(--space-md);
+  line-height: 1.55;
 }
 
-/* ============================================
-   Поля
-   ============================================ */
+/* ============================================================
+   ПОЛЯ
+   ============================================================ */
 .field {
   margin-bottom: var(--space-md);
+  position: relative;
 }
 
 .label {
   display: block;
   font-size: 0.8125rem;
   font-weight: 500;
-  color: var(--text-muted);
+  color: var(--text-soft);
   margin-bottom: var(--space-xs);
-  transition: color 0.2s ease;
+  letter-spacing: 0.01em;
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
 input[type="text"],
@@ -226,20 +383,50 @@ select {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  padding: 0.875rem 1rem;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  padding: 0.9375rem 1rem;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-mid) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
   box-shadow: var(--shadow-soft);
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 textarea {
   resize: vertical;
-  min-height: 120px;
+  min-height: 130px;
+  line-height: 1.55;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Кастомная стрелка для select */
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%235B6B5A' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 12px;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+select:focus {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 6.5L6 1.5L11 6.5' stroke='%2344523F' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 input::placeholder,
 textarea::placeholder {
   color: var(--num);
-  transition: opacity 0.2s ease;
+  transition: opacity var(--dur-fast) var(--ease-out);
 }
 
 input:focus,
@@ -247,14 +434,16 @@ textarea:focus,
 select:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  box-shadow: var(--shadow-glow);
+  background: var(--surface);
 }
 
 input:focus::placeholder,
 textarea:focus::placeholder {
-  opacity: 0.4;
+  opacity: 0.35;
 }
 
+/* Focus-visible — доступность */
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
@@ -263,13 +452,15 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-/* ============================================
-   Radio-вопросы (Эллис, CompACT, барьеры)
-   ============================================ */
+/* ============================================================
+   RADIO-ВОПРОСЫ («капли»)
+   ============================================================ */
 .question {
   margin-bottom: var(--space-md);
   padding: var(--space-sm) 0;
   border-bottom: 1px solid var(--line);
+  transition: background var(--dur-fast) var(--ease-out);
+  border-radius: var(--radius-sm);
 }
 
 .question:last-child {
@@ -280,54 +471,106 @@ button:focus-visible {
   font-size: 0.9375rem;
   margin-bottom: var(--space-sm);
   color: var(--text);
+  line-height: 1.5;
 }
 
 .scale {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-xs);
+  gap: 0.5rem;
 }
 
 .scale label {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
+  gap: 0.5rem;
   font-size: 0.8125rem;
-  color: var(--text-muted);
-  padding: 0.5rem 0.75rem;
+  color: var(--text-soft);
+  padding: 0.5rem 0.875rem;
   border: 1px solid var(--line);
   border-radius: 100px;
   background: var(--surface);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform 0.15s var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+  box-shadow: var(--shadow-soft);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .scale label:hover {
-  border-color: var(--line-strong);
+  border-color: var(--accent-light);
   color: var(--text);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lift);
 }
 
+.scale label:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Кастомный radio — «капля» */
 .scale input {
-  accent-color: var(--accent);
-  width: 14px;
-  height: 14px;
-  margin: 0;
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.scale label::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+  flex-shrink: 0;
 }
 
 .scale label:has(input:checked) {
   background: var(--accent);
   border-color: var(--accent);
   color: #FFFFFF;
+  box-shadow: 0 4px 16px var(--accent-glow);
 }
 
-/* ============================================
-   Чекбокс
-   ============================================ */
+.scale label:has(input:checked)::before {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  box-shadow: inset 0 0 0 3px var(--accent);
+}
+
+.scale label:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   ЧЕКБОКС («капля» с росчерком)
+   ============================================================ */
 .check {
   display: flex;
   gap: var(--space-sm);
   cursor: pointer;
   align-items: flex-start;
+  padding: 0.75rem;
+  margin: -0.75rem;
+  border-radius: var(--radius-sm);
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.check:hover {
+  background: var(--accent-soft);
 }
 
 .check input {
@@ -338,157 +581,158 @@ button:focus-visible {
 }
 
 .check-box {
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  border: 1.5px solid var(--line-strong);
-  border-radius: 4px;
-  background: var(--surface);
-  margin-top: 2px;
-  transition: all 0.2s ease;
   position: relative;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  margin-top: 1px;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform 0.15s var(--ease-out);
+  box-shadow: var(--shadow-soft);
 }
 
 .check input:checked + .check-box {
   background: var(--accent);
   border-color: var(--accent);
+  transform: scale(1.05);
 }
 
-.check input:checked + .check-box::after {
+.check-box::after {
   content: '';
   position: absolute;
   left: 6px;
   top: 2px;
-  width: 5px;
-  height: 10px;
+  width: 6px;
+  height: 11px;
   border: solid #FFFFFF;
   border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.2s var(--ease-out) 0.05s;
+  transform-origin: center;
+}
+
+.check input:checked + .check-box::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.check input:focus-visible + .check-box {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .check-text {
-  font-size: 0.875rem;
-  color: var(--text-muted);
-  line-height: 1.5;
+  font-size: 0.9375rem;
+  color: var(--text-soft);
+  line-height: 1.55;
 }
 
-/* ============================================
-   Кнопка отправки
-   ============================================ */
+/* ============================================================
+   КНОПКА
+   ============================================================ */
 .submit {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  margin-top: var(--space-md);
-  padding: 1rem 1.25rem;
+  margin-top: var(--space-lg);
+  padding: 1.125rem 1.5rem;
   font-family: var(--font-body);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 500;
+  letter-spacing: 0.01em;
   color: #FFFFFF;
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
   border: none;
   border-radius: var(--radius-md);
   cursor: pointer;
-  transition: background 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
-  box-shadow: 0 4px 16px rgba(91, 107, 90, 0.2);
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.3s var(--ease-out),
+    background 0.3s var(--ease-out);
+  box-shadow:
+    0 6px 20px rgba(91, 107, 90, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+.submit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--accent-light) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+  pointer-events: none;
 }
 
 .submit:hover {
-  background: #4A5A49;
-  box-shadow: 0 6px 20px rgba(91, 107, 90, 0.3);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 32px rgba(91, 107, 90, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.submit:hover::before {
+  opacity: 0.5;
 }
 
 .submit:active {
-  transform: translateY(0);
+  transform: translateY(0) scale(0.99);
+  box-shadow: 0 4px 12px rgba(91, 107, 90, 0.25);
+}
+
+.submit span {
+  position: relative;
+  z-index: 1;
 }
 
 .submit-arrow {
-  font-size: 1.125rem;
-  transition: transform 0.2s ease;
+  font-size: 1.25rem;
+  transition: transform 0.3s var(--ease-out);
+  position: relative;
+  z-index: 1;
 }
 
 .submit:hover .submit-arrow {
-  transform: translateX(4px);
+  transform: translateX(6px);
 }
 
 .submit:disabled {
   opacity: 0.6;
   cursor: not-allowed;
   transform: none;
+  box-shadow: 0 4px 12px rgba(91, 107, 90, 0.15);
 }
 
-/* ============================================
-   Сноска
-   ============================================ */
+/* ============================================================
+   СНОСКА
+   ============================================================ */
 .footnote {
-  margin-top: var(--space-md);
-  font-size: 0.75rem;
+  margin-top: var(--space-lg);
+  font-size: 0.8125rem;
   color: var(--num);
-  line-height: 1.5;
+  line-height: 1.6;
   text-align: center;
+  max-width: 46ch;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-/* ============================================
-   Анимация появления
-   ============================================ */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ============================================
-   Адаптив
-   ============================================ */
-@media (max-width: 480px) {
-  .page {
-    padding: var(--space-lg) var(--space-sm);
-  }
-
-  .display {
-    font-size: 1.875rem;
-  }
-
-  .section {
-    padding: var(--space-md) 0;
-  }
-
-  .seg span {
-    font-size: 0.8125rem;
-    padding: 0.5rem 0.875rem;
-  }
-}
-
-/* ============================================
-   Уважение к предпочтениям
-   ============================================ */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  .section {
-    opacity: 1;
-    transform: none;
-  }
-}
-/* ============================================
-   Ошибки валидации
-   ============================================ */
+/* ============================================================
+   ОШИБКИ ВАЛИДАЦИИ
+   ============================================================ */
 .field-error,
 .question.has-error input[type="text"],
 .question.has-error textarea,
 .question.has-error select {
-  border-color: #C97B7B !important;
-  box-shadow: 0 0 0 3px rgba(201, 123, 123, 0.15) !important;
+  border-color: var(--error) !important;
+  box-shadow: 0 0 0 3px rgba(184, 107, 107, 0.15) !important;
 }
 
 .question.has-error {
@@ -496,15 +740,96 @@ button:focus-visible {
   margin-left: -12px;
   margin-right: -12px;
   background: #FDF6F6;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border-bottom-color: transparent;
 }
 
 .question.has-error p {
-  color: #8A3A3A;
+  color: var(--error);
 }
 
 .check.field-error .check-box {
-  border-color: #C97B7B;
-  box-shadow: 0 0 0 3px rgba(201, 123, 123, 0.15);
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(184, 107, 107, 0.15);
+}
+
+/* ============================================================
+   АДАПТИВ
+   ============================================================ */
+@media (max-width: 480px) {
+  .page {
+    padding: var(--space-xl) var(--space-sm) var(--space-xl);
+  }
+
+  .display {
+    font-size: 2rem;
+  }
+
+  .section {
+    padding: var(--space-md) 0;
+  }
+
+  .section-num {
+    min-width: 28px;
+    height: 28px;
+    font-size: 0.6875rem;
+  }
+
+  .scale label {
+    font-size: 0.8125rem;
+    padding: 0.625rem 0.875rem;
+    min-height: 44px;
+  }
+
+  .submit {
+    padding: 1.125rem 1.25rem;
+    min-height: 52px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="number"],
+  textarea,
+  select {
+    font-size: 16px; /* предотвращает zoom на iOS */
+    padding: 1rem;
+    min-height: 48px;
+  }
+
+  textarea {
+    min-height: 120px;
+  }
+}
+
+/* ============================================================
+   PREFERS-REDUCED-MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .section {
+    opacity: 1;
+    transform: none;
+  }
+
+  .section::before {
+    width: 100%;
+  }
+
+  .potion-fill::after {
+    animation: none;
+  }
+
+  .eyebrow::before {
+    animation: none;
+  }
+
+  .page-header {
+    opacity: 1;
+  }
 }
