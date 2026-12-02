@@ -1,7 +1,7 @@
 // ============================================================
 // ЗАМЕНИ НА СВОЙ URL ИЗ GOOGLE APPS SCRIPT
 // ============================================================
-const APPS_SCRIPT_URL = "https://docs.google.com/spreadsheets/d/1C-5dJ2IIfFwfuSp9XT7CecH8Y_Z8mJBqka081WoS2_w/edit?usp=sharing";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyof-R6BY-BWUlkQbZM6s3qhTHDIDR15_nLSslQbvtksh8lwJpYSrsqiMoV00CtHaAw/exec";
 
 // ============================================================
 // ЭЛЛИС: 50 ПУНКТОВ
