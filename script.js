@@ -180,36 +180,10 @@ window.addEventListener('load', () => {
 });
 
 // ============================================================
-// ПОГРУЖЕНИЕ: ГРАДИЕНТ + ЗЕЛЬЕ + ПАРАЛЛАКС
+// ПОГРУЖЕНИЕ: ЗЕЛЬЕ + ПАРАЛЛАКС СЛОЁВ
 // ============================================================
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// Цвета для градиента (небо -> поверхность -> глубина -> дно)
-const colors = [
-  { pos: 0.0,  color: [232, 244, 248] }, // #E8F4F8 — небо
-  { pos: 0.3,  color: [200, 230, 235] }, // поверхность
-  { pos: 0.6,  color: [120, 170, 180] }, // под водой
-  { pos: 0.85, color: [60, 100, 110] },  // глубина
-  { pos: 1.0,  color: [26, 58, 58] }     // #1A3A3A — дно
-];
-
-function lerp(a, b, t) { return a + (b - a) * t; }
-function getBgColor(progress) {
-  for (let i = 0; i < colors.length - 1; i++) {
-    const c1 = colors[i], c2 = colors[i + 1];
-    if (progress >= c1.pos && progress <= c2.pos) {
-      const t = (progress - c1.pos) / (c2.pos - c1.pos);
-      const r = Math.round(lerp(c1.color[0], c2.color[0], t));
-      const g = Math.round(lerp(c1.color[1], c2.color[1], t));
-      const b = Math.round(lerp(c1.color[2], c2.color[2], t));
-      return `rgb(${r}, ${g}, ${b})`;
-    }
-  }
-  return `rgb(26, 58, 58)`;
-}
-
-// Параллакс и градиент
-const layers = document.querySelectorAll('.layer');
+const sceneZones = document.querySelectorAll('.scene-zone');
 let ticking = false;
 
 function updateScrollEffects() {
@@ -221,17 +195,12 @@ function updateScrollEffects() {
   const fill = document.getElementById('potionFill');
   if (fill) fill.style.height = (progress * 100) + '%';
 
-  // 2. Фон
+  // 2. Параллакс зон: каждая зона двигается со своей скоростью
   if (!prefersReducedMotion) {
-    document.documentElement.style.setProperty('--bg-dynamic', getBgColor(progress));
-  }
-
-  // 3. Параллакс слоёв
-  if (!prefersReducedMotion) {
-    layers.forEach(layer => {
-      const speed = parseFloat(layer.dataset.speed) || 0.1;
+    sceneZones.forEach((zone, i) => {
+      const speed = 0.15 + i * 0.03;
       const offset = scrollTop * speed;
-      layer.style.transform = `translateY(${offset}px)`;
+      zone.style.transform = `translateY(${offset}px)`;
     });
   }
 
@@ -245,7 +214,6 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 
-// Инициализация при загрузке
 window.addEventListener('load', updateScrollEffects);
 
 // ============================================================
