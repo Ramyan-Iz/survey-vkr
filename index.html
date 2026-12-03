@@ -28,7 +28,7 @@
 
     <!-- ЗОНА 2: ПТИЦЫ + КАПЛИ + БОЛЬШИЕ ОБЛАКА -->
     <div class="scene-zone zone-rain">
-      <!-- Капли — ПОД облаками (в DOM раньше, z-index: 0) -->
+      <!-- Капли — ПОД облаками -->
       <div class="drops-layer" aria-hidden="true">
         <img src="assets/drop.png" class="sc drop drop-a" alt="">
         <img src="assets/drop.png" class="sc drop drop-b" alt="">
@@ -185,11 +185,27 @@
         <div class="field"><label class="label" for="sentence_8">8. Я бы никогда не обратился(ась) к психологу, если бы...</label><input type="text" id="sentence_8" name="sentence_8" placeholder="..."></div>
         <div class="field"><label class="label" for="sentence_9">9. Моя главная проблема в том, что...</label><input type="text" id="sentence_9" name="sentence_9" placeholder="..."></div>
         <div class="field"><label class="label" for="sentence_10">10. Я чувствую себя лучше, когда...</label><input type="text" id="sentence_10" name="sentence_10" placeholder="..."></div>
-        <div class="field"><label class="label" for="sentence_11">11. Я злюсь, когда...</label><input type="text" id="sentence_11" name="sentence_11" placeholder="..."></div>
-        <div class="field"><label class="label" for="sentence_12">12. Я не понимаю, почему...</label><input type="text" id="sentence_12" name="sentence_12" placeholder="..."></div>
-        <div class="field"><label class="label" for="sentence_13">13. Если бы я рассказал(а) всё честно, я бы сказал(а)...</label><input type="text" id="sentence_13" name="sentence_13" placeholder="..."></div>
-        <div class="field"><label class="label" for="sentence_14">14. Я хочу, чтобы кто-то помог мне...</label><input type="text" id="sentence_14" name="sentence_14" placeholder="..."></div>
-        <div class="field"><label class="label" for="sentence_15">15. Самое сложное для меня — это...</label><input type="text" id="sentence_15" name="sentence_15" placeholder="..."></div>
+
+        <!-- ВИДЕО С МЕДУЗОЙ вместо предложений 11–15 -->
+        <div class="sentence-video">
+          <video
+            src="assets/meduza.mp4"
+            autoplay
+            muted
+            loop
+            playsinline
+            aria-hidden="true"
+          ></video>
+        </div>
+
+        <!-- Скрытые предложения 11–15 (не видны, но в DOM — чтобы doPost не сломался) -->
+        <div class="hidden-sentences" aria-hidden="true">
+          <div class="field"><label class="label" for="sentence_11">11. Я злюсь, когда...</label><input type="text" id="sentence_11" name="sentence_11" placeholder="..."></div>
+          <div class="field"><label class="label" for="sentence_12">12. Я не понимаю, почему...</label><input type="text" id="sentence_12" name="sentence_12" placeholder="..."></div>
+          <div class="field"><label class="label" for="sentence_13">13. Если бы я рассказал(а) всё честно, я бы сказал(а)...</label><input type="text" id="sentence_13" name="sentence_13" placeholder="..."></div>
+          <div class="field"><label class="label" for="sentence_14">14. Я хочу, чтобы кто-то помог мне...</label><input type="text" id="sentence_14" name="sentence_14" placeholder="..."></div>
+          <div class="field"><label class="label" for="sentence_15">15. Самое сложное для меня — это...</label><input type="text" id="sentence_15" name="sentence_15" placeholder="..."></div>
+        </div>
       </section>
 
       <section class="section" data-section>
@@ -214,7 +230,25 @@
         <div class="field"><label class="label" for="gender">Пол</label><select id="gender" name="gender"><option value="">Выберите...</option><option value="male">М</option><option value="female">Ж</option></select></div>
         <div class="field"><label class="label" for="age">Возраст</label><input type="number" id="age" name="age" min="16" max="60" placeholder="Лет"></div>
         <div class="field"><label class="label" for="course">Курс</label><input type="number" id="course" name="course" min="1" max="6" placeholder="Курс"></div>
-        <div class="field"><label class="label" for="direction">Направление подготовки</label><select id="direction" name="direction"><option value="">Выберите...</option><option value="humanities">Гуманитарное</option><option value="tech">Техническое/естественно-научное</option><option value="other">Другое</option></select></div>
+        <div class="field">
+          <label class="label" for="direction">Направление подготовки</label>
+          <select id="direction" name="direction">
+            <option value="">Выберите...</option>
+            <option value="humanities">Гуманитарное</option>
+            <option value="tech">Техническое / естественно-научное</option>
+            <option value="economics">Экономика и управление</option>
+            <option value="medicine">Медицина и здравоохранение</option>
+            <option value="pedagogy">Педагогика и психология</option>
+            <option value="law">Юриспруденция</option>
+            <option value="arts">Искусство и дизайн</option>
+            <option value="media">Медиа и журналистика</option>
+            <option value="it">IT и программирование</option>
+            <option value="engineering">Инженерия и строительство</option>
+            <option value="agriculture">Сельское хозяйство</option>
+            <option value="sports">Физическая культура и спорт</option>
+            <option value="other">Другое</option>
+          </select>
+        </div>
         <div class="field"><label class="label" for="prev_experience">Ранее обращались к психологу</label><select id="prev_experience" name="prev_experience"><option value="">Выберите...</option><option value="yes">Да</option><option value="no">Нет</option></select></div>
       </section>
 
