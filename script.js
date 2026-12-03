@@ -1,7 +1,7 @@
 // ============================================================
 // ЗАМЕНИ НА СВОЙ URL ИЗ GOOGLE APPS SCRIPT
 // ============================================================
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyof-R6BY-BWUlkQbZM6s3qhTHDIDR15_nLSslQbvtksh8lwJpYSrsqiMoV00CtHaAw/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/ТВОЙ_ID/exec";
 
 // ============================================================
 // ЭЛЛИС: 50 ПУНКТОВ
@@ -180,30 +180,17 @@ window.addEventListener('load', () => {
 });
 
 // ============================================================
-// ПОГРУЖЕНИЕ: ЗЕЛЬЕ + ПАРАЛЛАКС СЛОЁВ
+// ЗЕЛЬЕ
 // ============================================================
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const sceneZones = document.querySelectorAll('.scene-zone');
 let ticking = false;
 
 function updateScrollEffects() {
   const scrollTop = window.scrollY;
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
   const progress = docHeight > 0 ? scrollTop / docHeight : 0;
-
-  // 1. Зелье
   const fill = document.getElementById('potionFill');
   if (fill) fill.style.height = (progress * 100) + '%';
-
-  // 2. Параллакс зон: каждая зона двигается со своей скоростью
-  if (!prefersReducedMotion) {
-    sceneZones.forEach((zone, i) => {
-      const speed = 0.15 + i * 0.03;
-      const offset = scrollTop * speed;
-      zone.style.transform = `translateY(${offset}px)`;
-    });
-  }
-
   ticking = false;
 }
 
