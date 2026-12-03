@@ -26,18 +26,11 @@
       <img src="assets/plane.png" class="sc plane" alt="">
     </div>
 
-    <!-- ЗОНА 2: ДОЖДЬ + ПТИЦЫ -->
+    <!-- ЗОНА 2: ПТИЦЫ -->
     <div class="scene-zone zone-rain">
-      <div class="rain-group rain-group-a">
-        <img src="assets/cloud-2.png" class="rain-cloud" alt="">
-        <div class="rain"></div>
-      </div>
-      <div class="rain-group rain-group-b">
-        <img src="assets/cloud-1.png" class="rain-cloud" alt="">
-      </div>
-      <div class="rain-group rain-group-c">
-        <img src="assets/cloud-2.png" class="rain-cloud" alt="">
-      </div>
+      <img src="assets/cloud-2.png" class="rain-cloud rain-cloud-a" alt="">
+      <img src="assets/cloud-1.png" class="rain-cloud rain-cloud-b" alt="">
+      <img src="assets/cloud-2.png" class="rain-cloud rain-cloud-c" alt="">
       <img src="assets/bird-1.png" class="sc bird bird-1a" alt="">
       <img src="assets/bird-1.png" class="sc bird bird-1b" alt="">
       <img src="assets/bird-1.png" class="sc bird bird-1c" alt="">
@@ -49,19 +42,29 @@
       <img src="assets/bird-3.png" class="sc bird bird-3c" alt="">
     </div>
 
-    <!-- ЗОНА 3: ХОЛМ (твоя holm.png, за ней — небо) -->
+    <!-- ЗОНА 3: ХОЛМ -->
     <div class="scene-zone zone-hill">
       <img src="assets/holm.png" class="sc hill-img" alt="">
       <img src="assets/house.png" class="sc house" alt="">
     </div>
 
-    <!-- ЗОНА 4: ВОДНАЯ ГЛАДЬ (твоя water.png) + КОРАБЛЬ -->
+    <!-- ЗОНА 4: ВОДНАЯ ГЛАДЬ -->
     <div class="scene-zone zone-water">
       <img src="assets/water.png" class="sc water-img" alt="">
+    </div>
+
+    <!-- КОРАБЛЬ — привязан к ellis_42 через JS -->
+    <div class="boat-layer" aria-hidden="true">
       <img src="assets/boat.png" class="sc boat" alt="">
+    </div>
+
+    <!-- КАПЛИ — привязаны к секции согласия через JS -->
+    <div class="drops-layer" aria-hidden="true">
       <img src="assets/drop.png" class="sc drop drop-a" alt="">
       <img src="assets/drop.png" class="sc drop drop-b" alt="">
       <img src="assets/drop.png" class="sc drop drop-c" alt="">
+      <img src="assets/drop.png" class="sc drop drop-d" alt="">
+      <img src="assets/drop.png" class="sc drop drop-e" alt="">
     </div>
 
     <!-- ЗОНА 5: ПОД ВОДОЙ -->
@@ -72,6 +75,12 @@
       <img src="assets/bubble-1.png" class="sc bubble bubble-4" alt="">
       <img src="assets/bubble-2.png" class="sc bubble bubble-5" alt="">
       <img src="assets/bubble-1.png" class="sc bubble bubble-6" alt="">
+      <img src="assets/bubble-2.png" class="sc bubble bubble-9" alt="">
+      <img src="assets/bubble-1.png" class="sc bubble bubble-10" alt="">
+      <img src="assets/bubble-2.png" class="sc bubble bubble-11" alt="">
+      <img src="assets/bubble-1.png" class="sc bubble bubble-12" alt="">
+      <img src="assets/bubble-2.png" class="sc bubble bubble-13" alt="">
+      <img src="assets/bubble-1.png" class="sc bubble bubble-14" alt="">
       <img src="assets/fish-1.png" class="sc fish fish-1a" alt="">
       <img src="assets/fish-1.png" class="sc fish fish-1b" alt="">
       <img src="assets/fish-1.png" class="sc fish fish-1c" alt="">
@@ -88,12 +97,14 @@
     <div class="scene-zone zone-deep">
       <img src="assets/bubble-2.png" class="sc bubble bubble-7" alt="">
       <img src="assets/bubble-1.png" class="sc bubble bubble-8" alt="">
+      <img src="assets/bubble-2.png" class="sc bubble bubble-15" alt="">
+      <img src="assets/bubble-1.png" class="sc bubble bubble-16" alt="">
       <img src="assets/ray.png" class="sc ray" alt="">
       <img src="assets/pufferfish.png" class="sc pufferfish" alt="">
       <img src="assets/shark.png" class="sc shark" alt="">
     </div>
 
-    <!-- ЗОНА 7: ДНО (прямой слой, без холма) -->
+    <!-- ЗОНА 7: ДНО -->
     <div class="scene-zone zone-seabed">
       <div class="seabed-ground"></div>
       <img src="assets/coral-1.png" class="sc coral c1-1" alt="">
@@ -130,7 +141,7 @@
 
     <form id="surveyForm" class="form" novalidate>
 
-      <section class="section is-visible" data-section>
+      <section class="section is-visible" data-section id="section-consent">
         <div class="section-head"><span class="section-num">01</span><h2 class="section-title">Согласие</h2></div>
         <label class="check">
           <input type="checkbox" name="consent" id="consent">
