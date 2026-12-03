@@ -1,7 +1,7 @@
 // ============================================================
 // ЗАМЕНИ НА СВОЙ URL ИЗ GOOGLE APPS SCRIPT
 // ============================================================
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyof-R6BY-BWUlkQbZM6s3qhTHDIDR15_nLSslQbvtksh8lwJpYSrsqiMoV00CtHaAw/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/ТВОЙ_ID/exec";
 
 // ============================================================
 // ЭЛЛИС: 50 ПУНКТОВ
@@ -130,7 +130,7 @@ const barrierScale = [
 ];
 
 // ============================================================
-// ГЕНЕРАЦИЯ RADIO-ВОПРОСОВ
+// ГЕНЕРАЦИЯ RADIO
 // ============================================================
 function renderScale(containerId, items, prefix, scale) {
   const container = document.getElementById(containerId);
@@ -156,10 +156,9 @@ renderScale("compact-container", compactItems, "compact", compactScale);
 renderScale("barriers-container", barrierItems, "barrier", barrierScale);
 
 // ============================================================
-// АНИМАЦИЯ ПОЯВЛЕНИЯ СЕКЦИЙ
+// ПОЯВЛЕНИЕ СЕКЦИЙ
 // ============================================================
 const sections = document.querySelectorAll('[data-section]');
-
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -167,19 +166,12 @@ const observer = new IntersectionObserver((entries) => {
       observer.unobserve(entry.target);
     }
   });
-}, {
-  threshold: 0.01,
-  rootMargin: '0px 0px 0px 0px'
-});
+}, { threshold: 0.01, rootMargin: '0px 0px 0px 0px' });
 
 sections.forEach(section => observer.observe(section));
-
-// Fallback: через 1.8с все секции видимы
 setTimeout(() => {
   document.querySelectorAll('[data-section]').forEach(s => s.classList.add('is-visible'));
 }, 1800);
-
-// Проверка при загрузке
 window.addEventListener('load', () => {
   document.querySelectorAll('[data-section]').forEach(s => {
     const rect = s.getBoundingClientRect();
@@ -188,18 +180,31 @@ window.addEventListener('load', () => {
 });
 
 // ============================================================
-// ПОЛОСА-ЗЕЛЬЕ ПРИ СКРОЛЛЕ
+// ЗЕЛЬЕ
 // ============================================================
-window.addEventListener('scroll', () => {
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let ticking = false;
+
+function updateScrollEffects() {
   const scrollTop = window.scrollY;
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  const progress = docHeight > 0 ? scrollTop / docHeight : 0;
   const fill = document.getElementById('potionFill');
-  if (fill) fill.style.height = progress + '%';
-});
+  if (fill) fill.style.height = (progress * 100) + '%';
+  ticking = false;
+}
+
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    window.requestAnimationFrame(updateScrollEffects);
+    ticking = true;
+  }
+}, { passive: true });
+
+window.addEventListener('load', updateScrollEffects);
 
 // ============================================================
-// СБОР ДАННЫХ
+// СБОР И ОТПРАВКА
 // ============================================================
 function collectFormData() {
   const form = document.getElementById("surveyForm");
@@ -222,23 +227,18 @@ function collectFormData() {
   return data;
 }
 
-// ============================================================
-// ВАЛИДАЦИЯ
-// ============================================================
 const surveyForm = document.getElementById("surveyForm");
 
-// Обязательные radio-группы
 const requiredRadioGroups = [
   ...ellisItems.map((_, i) => `ellis_${i + 1}`),
   ...compactItems.map((_, i) => `compact_${i + 1}`),
   ...barrierItems.map((_, i) => `barrier_${i + 1}`)
 ];
 
-// Обязательные одиночные поля (email — НЕ включён, он необязателен)
 const requiredFields = [
   "open_response",
   ...Array.from({ length: 15 }, (_, i) => `sentence_${i + 1}`),
-  ...Array.from({ length: 6 }, (_, i) => `expect_${i + 1}`), // включая expect_6
+  ...Array.from({ length: 6 }, (_, i) => `expect_${i + 1}`),
   "gender",
   "age",
   "course",
@@ -274,7 +274,6 @@ function validateForm() {
   const errors = [];
   let firstInvalid = null;
 
-  // 1. Radio-группы
   for (const name of requiredRadioGroups) {
     const checked = surveyForm.querySelector(`input[name="${name}"]:checked`);
     if (!checked) {
@@ -287,7 +286,6 @@ function validateForm() {
     }
   }
 
-  // 2. Одиночные поля
   for (const name of requiredFields) {
     const el = surveyForm.querySelector(`[name="${name}"]`);
     if (!el) continue;
@@ -310,7 +308,6 @@ function validateForm() {
     }
   }
 
-  // 3. Email — необязателен, но если заполнен — проверить формат
   const emailEl = surveyForm.querySelector('[name="email"]');
   if (emailEl && emailEl.value.trim() !== "") {
     const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -324,9 +321,6 @@ function validateForm() {
   return { valid: errors.length === 0, errors, firstInvalid };
 }
 
-// ============================================================
-// ОТПРАВКА
-// ============================================================
 surveyForm.addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -371,26 +365,3 @@ surveyForm.addEventListener("submit", async (e) => {
     console.error(error);
   }
 });
-// ============================================================
-// ДЕЛИКАТНЫЙ ПАРАЛЛАКС ШАПКИ (отключается при reduced-motion)
-// ============================================================
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-if (!prefersReducedMotion) {
-  const header = document.querySelector(".page-header");
-  let ticking = false;
-
-  window.addEventListener("scroll", () => {
-    if (!ticking) {
-      window.requestAnimationFrame(() => {
-        if (header) {
-          const offset = Math.min(window.scrollY * 0.15, 80);
-          header.style.transform = `translateY(${offset}px)`;
-          header.style.opacity = String(Math.max(1 - window.scrollY / 600, 0.4));
-        }
-        ticking = false;
-      });
-      ticking = true;
-    }
-  }, { passive: true });
-}
