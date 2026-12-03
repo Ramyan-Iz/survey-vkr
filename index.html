@@ -26,11 +26,25 @@
       <img src="assets/plane.png" class="sc plane" alt="">
     </div>
 
-    <!-- ЗОНА 2: ПТИЦЫ -->
+    <!-- ЗОНА 2: ПТИЦЫ + КАПЛИ + БОЛЬШИЕ ОБЛАКА -->
     <div class="scene-zone zone-rain">
+      <!-- Капли — ПОД облаками (в DOM раньше, z-index: 0) -->
+      <div class="drops-layer" aria-hidden="true">
+        <img src="assets/drop.png" class="sc drop drop-a" alt="">
+        <img src="assets/drop.png" class="sc drop drop-b" alt="">
+        <img src="assets/drop.png" class="sc drop drop-c" alt="">
+        <img src="assets/drop.png" class="sc drop drop-d" alt="">
+        <img src="assets/drop.png" class="sc drop drop-e" alt="">
+        <img src="assets/drop.png" class="sc drop drop-f" alt="">
+      </div>
+
       <img src="assets/cloud-2.png" class="rain-cloud rain-cloud-a" alt="">
       <img src="assets/cloud-1.png" class="rain-cloud rain-cloud-b" alt="">
       <img src="assets/cloud-2.png" class="rain-cloud rain-cloud-c" alt="">
+      <img src="assets/cloud-1.png" class="big-cloud big-cloud-a" alt="">
+      <img src="assets/cloud-2.png" class="big-cloud big-cloud-b" alt="">
+      <img src="assets/cloud-1.png" class="big-cloud big-cloud-c" alt="">
+
       <img src="assets/bird-1.png" class="sc bird bird-1a" alt="">
       <img src="assets/bird-1.png" class="sc bird bird-1b" alt="">
       <img src="assets/bird-1.png" class="sc bird bird-1c" alt="">
@@ -56,15 +70,6 @@
     <!-- КОРАБЛЬ — привязан к ellis_42 через JS -->
     <div class="boat-layer" aria-hidden="true">
       <img src="assets/boat.png" class="sc boat" alt="">
-    </div>
-
-    <!-- КАПЛИ — привязаны к секции согласия через JS -->
-    <div class="drops-layer" aria-hidden="true">
-      <img src="assets/drop.png" class="sc drop drop-a" alt="">
-      <img src="assets/drop.png" class="sc drop drop-b" alt="">
-      <img src="assets/drop.png" class="sc drop drop-c" alt="">
-      <img src="assets/drop.png" class="sc drop drop-d" alt="">
-      <img src="assets/drop.png" class="sc drop drop-e" alt="">
     </div>
 
     <!-- ЗОНА 5: ПОД ВОДОЙ -->
