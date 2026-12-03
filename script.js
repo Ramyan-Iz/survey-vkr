@@ -207,7 +207,7 @@ window.addEventListener('load', updateScrollEffects);
 // ПРИВЯЗКА КОРАБЛЯ К 42-МУ ВОПРОСУ ЭЛЛИСА
 // ============================================================
 function positionDynamicLayers() {
-  const target = document.querySelector('.question[data-name="ellis_42"]');
+  const target = document.querySelector('.question[data-name="ellis_41"]');
   const boatLayer = document.querySelector('.boat-layer');
   if (target && boatLayer) {
     const rect = target.getBoundingClientRect();
