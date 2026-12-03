@@ -3,7 +3,7 @@
    ============================================================ */
 :root {
   --surface: #FFFFFF;
-  --surface-glass: rgba(255, 255, 255, 0.95);
+  --surface-glass: rgba(255, 255, 255, 0.88);
   --text: #1C1C1E;
   --text-soft: #2E2E32;
   --text-muted: #4A4A50;
@@ -97,7 +97,6 @@ body {
   pointer-events: none;
 }
 
-/* Высоты зон в % от body. Сумма = 100%. */
 .zone-sky           { top: 0%;    height: 18%; }
 .zone-rain          { top: 18%;   height: 12%; }
 .zone-hill          { top: 30%;   height: 8%;  }
@@ -114,7 +113,7 @@ body {
 }
 
 /* ============================================================
-   ЗОНА 1: НЕБО
+   ЗОНА 1: НЕБО (6 облаков + солнце + самолёт)
    ============================================================ */
 .sun {
   top: 5%; right: 5%;
@@ -123,15 +122,16 @@ body {
   filter: drop-shadow(0 0 60px rgba(255, 200, 100, 0.7));
 }
 
-/* Облака: 4 штуки, разнесены по горизонтали, не наезжают */
 .cloud {
   width: 600px; height: auto;
   opacity: 0.92;
 }
-.cloud-1 { top: 8%;  left: -5%;  animation: driftX 70s ease-in-out infinite; }
-.cloud-2 { top: 12%; left: 25%;  animation: driftX 80s ease-in-out infinite reverse; }
-.cloud-3 { top: 6%;  left: 55%;  animation: driftX 75s ease-in-out infinite 2s; }
-.cloud-4 { top: 14%; left: 80%;  animation: driftX 85s ease-in-out infinite reverse 3s; }
+.cloud-1 { top: 6%;  left: -5%;  animation: driftX 70s ease-in-out infinite; }
+.cloud-2 { top: 10%; left: 18%;  animation: driftX 80s ease-in-out infinite reverse; }
+.cloud-3 { top: 4%;  left: 40%;  animation: driftX 75s ease-in-out infinite 2s; }
+.cloud-4 { top: 12%; left: 60%;  animation: driftX 85s ease-in-out infinite reverse 3s; }
+.cloud-5 { top: 7%;  left: 78%;  animation: driftX 72s ease-in-out infinite 1s; }
+.cloud-6 { top: 14%; left: 92%;  animation: driftX 78s ease-in-out infinite reverse 4s; }
 
 .plane {
   top: 45%; left: -30%;
@@ -144,7 +144,7 @@ body {
    ============================================================ */
 .rain-group {
   position: absolute;
-  width: 320px;
+  width: 340px;
 }
 .rain-group .rain-cloud {
   position: relative;
@@ -156,12 +156,12 @@ body {
 .rain-group-b { top: 10%; left: 38%; }
 .rain-group-c { top: 3%;  left: 72%; }
 
-/* Дождь привязан к низу облака */
+/* Капли — ПРЯМО под верхним облаком (group-a) */
 .rain {
   position: absolute;
-  top: 85%;
-  left: 0;
-  width: 100%;
+  top: 100%;     /* ровно под облаком */
+  left: 10%;
+  width: 80%;
   height: 160px;
   overflow: hidden;
   pointer-events: none;
@@ -173,28 +173,31 @@ body {
   top: -10%;
   width: 2px;
   height: 24px;
-  background: linear-gradient(to bottom, rgba(180,220,240,0.9), transparent);
+  background: linear-gradient(to bottom, rgba(180,220,240,0.95), transparent);
   border-radius: 2px;
   animation: rainFall 1.8s linear infinite;
 }
-.rain::before { left: 30%; animation-delay: 0s; }
-.rain::after  { left: 65%; animation-delay: 0.7s; }
+.rain::before { left: 35%; animation-delay: 0s; }
+.rain::after  { left: 60%; animation-delay: 0.6s; }
 
-/* Птицы: 6 штук, летят справа налево (смотрят влево) */
+/* Птицы: 9 штук (3 вида × 3) */
 .bird {
-  width: 90px; height: auto;
-  opacity: 0.85;
+  height: auto;
+  opacity: 0.9;
   animation: flyLeft 28s linear infinite;
 }
-.bird-1 { top: 60%; left: 120%; animation-delay: 0s; }
-.bird-2 { top: 68%; left: 120%; animation-delay: 4s; }
-.bird-3 { top: 75%; left: 120%; animation-delay: 8s; }
-.bird-4 { top: 82%; left: 120%; animation-delay: 12s; }
-.bird-5 { top: 65%; left: 120%; animation-delay: 16s; }
-.bird-6 { top: 78%; left: 120%; animation-delay: 20s; }
+.bird-1a { top: 55%; left: 120%; width: 90px;  animation-delay: 0s; }
+.bird-1b { top: 65%; left: 120%; width: 90px;  animation-delay: 7s; }
+.bird-1c { top: 75%; left: 120%; width: 90px;  animation-delay: 14s; }
+.bird-2a { top: 60%; left: 120%; width: 75px;  animation-delay: 3s; }
+.bird-2b { top: 70%; left: 120%; width: 75px;  animation-delay: 10s; }
+.bird-2c { top: 80%; left: 120%; width: 75px;  animation-delay: 17s; }
+.bird-3a { top: 50%; left: 120%; width: 100px; animation-delay: 5s; }
+.bird-3b { top: 72%; left: 120%; width: 100px; animation-delay: 12s; }
+.bird-3c { top: 82%; left: 120%; width: 100px; animation-delay: 19s; }
 
 /* ============================================================
-   ЗОНА 3: ХОЛМ С ДОМОМ И ДЕРЕВЬЯМИ
+   ЗОНА 3: ХОЛМ С ДОМОМ И ДЕРЕВЬЯМИ (x4, распределены как кораллы)
    ============================================================ */
 .hill-ground {
   position: absolute;
@@ -207,26 +210,34 @@ body {
   box-shadow: inset 0 20px 40px rgba(255,255,255,0.15);
 }
 
-/* Деревья: разнесены по холму */
 .trees-group {
   bottom: 5%; left: 2%;
   width: 380px; height: auto;
   opacity: 0.95;
   filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15));
 }
+/* Деревья — в 4 раза больше (720px), распределены по левой и центральной части, дом не загораживают (он справа) */
 .tree {
-  bottom: 8%;
-  width: 180px; height: auto;
+  width: 720px; height: auto;
   opacity: 0.95;
-  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,0.18));
 }
-.tree-1 { left: 30%; bottom: 10%; }
-.tree-2 { left: 42%; bottom: 6%;  width: 200px; }
-.tree-3 { left: 52%; bottom: 9%; }
-.tree-4 { left: 60%; bottom: 7%;  width: 190px; }
-.tree-5 { left: 68%; bottom: 11%; width: 170px; }
+/* tree-1 (5 штук) */
+.t1-1 { bottom: -5%; left: -20%; }
+.t1-2 { bottom: 5%;  left: 5%;   transform: scale(0.85) rotate(-2deg); }
+.t1-3 { bottom: -8%; left: 28%;  transform: scale(0.9); }
+.t1-4 { bottom: 8%;  left: 48%;  transform: scale(0.8) rotate(2deg); }
+/* tree-2 (4 штуки) */
+.t2-1 { bottom: -3%; left: -10%; transform: scale(0.9); }
+.t2-2 { bottom: 10%; left: 15%;  transform: scale(0.75) rotate(-3deg); }
+.t2-3 { bottom: 0%;  left: 35%;  transform: scale(0.95); }
+.t2-4 { bottom: 12%; left: 52%;  transform: scale(0.7) rotate(2deg); }
+/* tree-3 (3 штуки) */
+.t3-1 { bottom: 4%;  left: 8%;   transform: scale(0.8); }
+.t3-2 { bottom: -5%; left: 22%;  transform: scale(0.9) rotate(3deg); }
+.t3-3 { bottom: 6%;  left: 40%;  transform: scale(0.75); }
 
-/* Дом — смещён вправо, крупный */
+/* Дом — справа, крупный, не загораживается деревьями */
 .house {
   bottom: 12%; right: 8%;
   width: 800px; height: auto;
@@ -234,26 +245,56 @@ body {
 }
 
 /* ============================================================
-   ЗОНА 4: ВОДНАЯ ГЛАДЬ
+   ЗОНА 4: ВОДНАЯ ГЛАДЬ + КОРАБЛЬ
+   Цвет — сине-бирюзовый, с бликом солнца и линиями-волнами.
    ============================================================ */
+.zone-water {
+  background: linear-gradient(to bottom,
+    #4FB3D9 0%,
+    #3A9BC4 40%,
+    #2B85B0 100%);
+  height: 5%; /* чуть выше, чтобы корабль влез */
+}
+/* Блик солнца на воде */
+.water-glow {
+  position: absolute;
+  top: 10%; left: 50%;
+  transform: translateX(-50%);
+  width: 300px; height: 60%;
+  background: radial-gradient(ellipse at center,
+    rgba(255, 240, 180, 0.55) 0%,
+    rgba(255, 240, 180, 0.2) 40%,
+    transparent 70%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+/* Линии-волны */
 .water-line {
   position: absolute;
-  top: 50%; left: 0;
-  width: 100%; height: 3px;
+  left: 0;
+  width: 100%;
+  height: 2px;
   background: linear-gradient(to right,
     transparent 0%,
-    rgba(255,255,255,0.6) 20%,
+    rgba(255,255,255,0.7) 15%,
     rgba(255,255,255,0.95) 50%,
-    rgba(255,255,255,0.6) 80%,
+    rgba(255,255,255,0.7) 85%,
     transparent 100%);
-  box-shadow: 0 0 25px rgba(255,255,255,0.5);
+  box-shadow: 0 0 12px rgba(255,255,255,0.5);
 }
+.water-line-1 { top: 30%; }
+.water-line-2 { top: 55%; opacity: 0.7; }
+.water-line-3 { top: 80%; opacity: 0.5; }
+
+/* Корабль — поднят: низ в воде, верх может залезать на холм */
 .boat {
-  bottom: 5%; left: 5%;
+  bottom: -70%;    /* низ модели в водной глади */
+  left: 5%;
   width: 800px; height: auto;
   animation: bob 4s ease-in-out infinite;
   filter: drop-shadow(0 12px 30px rgba(0,0,0,0.2));
 }
+
 .drop {
   width: 80px; height: auto;
   opacity: 0.75;
@@ -283,14 +324,12 @@ body {
   opacity: 0.95;
   filter: drop-shadow(0 6px 18px rgba(0,0,0,0.2));
 }
-/* Смотрят влево → летят справа налево */
 .fish-1a { top: 5%;  left: 120%; animation: flyLeft 24s linear infinite; }
 .fish-1b { top: 30%; left: 120%; animation: flyLeft 30s linear infinite 3s; }
 .fish-1c { top: 55%; left: 120%; animation: flyLeft 28s linear infinite 12s; }
 .fish-3a { top: 45%; left: 120%; animation: flyLeft 26s linear infinite 6s; }
 .fish-3b { top: 70%; left: 120%; animation: flyLeft 32s linear infinite 9s; }
 .fish-3c { top: 85%; left: 120%; animation: flyLeft 22s linear infinite 15s; }
-/* Смотрят вправо → летят слева направо */
 .fish-2a { top: 15%; left: -25%; animation: flyRight 28s linear infinite 2s; }
 .fish-2b { top: 40%; left: -25%; animation: flyRight 26s linear infinite 5s; }
 .fish-2c { top: 62%; left: -25%; animation: flyRight 30s linear infinite 8s; }
@@ -338,7 +377,7 @@ body {
 }
 
 /* ============================================================
-   ЗОНА 7: ДНО (кораллы распределены по всей ширине)
+   ЗОНА 7: ДНО (кораллы распределены)
    ============================================================ */
 .seabed-ground {
   position: absolute;
@@ -351,25 +390,21 @@ body {
   box-shadow: inset 0 15px 30px rgba(0,0,0,0.15);
 }
 
-/* Кораллы: 15 штук, распределены по всей ширине дна */
 .coral {
   width: 200px; height: auto;
   opacity: 0.92;
   filter: drop-shadow(0 4px 10px rgba(0,0,0,0.2));
 }
-/* coral-1: 5 штук */
 .c1-1 { bottom: 5%;  left: 0%;   }
 .c1-2 { bottom: 25%; left: 12%;  transform: rotate(-5deg); }
 .c1-3 { bottom: 8%;  left: 28%;  }
 .c1-4 { bottom: 30%; left: 48%;  transform: rotate(3deg); }
 .c1-5 { bottom: 12%; left: 70%;  }
-/* coral-2: 5 штук */
 .c2-1 { bottom: 15%; left: 4%;   width: 220px; transform: rotate(5deg); }
 .c2-2 { bottom: 3%;  left: 20%;  transform: rotate(-3deg); }
 .c2-3 { bottom: 28%; left: 38%;  width: 240px; }
 .c2-4 { bottom: 10%; left: 60%;  }
 .c2-5 { bottom: 22%; left: 78%;  transform: rotate(-5deg); }
-/* coral-3: 5 штук */
 .c3-1 { bottom: 32%; left: 2%;   width: 160px; }
 .c3-2 { bottom: 18%; left: 22%;  transform: rotate(4deg); }
 .c3-3 { bottom: 4%;  left: 36%;  width: 180px; }
@@ -644,12 +679,12 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
 }
 
 /* ============================================================
-   RADIO «КАПЛИ»
+   RADIO «КАПЛИ» — плашки с прозрачностью 88%
    ============================================================ */
 .question {
   margin-bottom: var(--space-md);
   padding: var(--space-sm);
-  background: var(--surface-glass);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(6px);
   border: 1px solid rgba(255,255,255,0.7);
   border-radius: var(--radius-md);
@@ -671,7 +706,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
   padding: 0.5rem 0.875rem;
   border: 1px solid var(--line);
   border-radius: 100px;
-  background: rgba(255,255,255,0.95);
+  background: rgba(255,255,255,0.92);
   cursor: pointer;
   transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform 0.15s var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
   box-shadow: var(--shadow-soft);
@@ -852,8 +887,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
   .rain-group { width: 240px; }
   .bird { width: 60px; }
   .trees-group { width: 260px; }
-  .tree { width: 130px; }
-  .tree-2, .tree-4 { width: 140px; }
+  .tree { width: 480px; }
   .house { width: 560px; }
   .boat { width: 560px; }
   .drop { width: 55px; }
@@ -886,8 +920,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
   .rain-group { width: 180px; }
   .bird { width: 45px; }
   .trees-group { width: 200px; }
-  .tree { width: 100px; }
-  .tree-2, .tree-4 { width: 110px; }
+  .tree { width: 360px; }
   .house { width: 420px; }
   .boat { width: 420px; }
   .fish { width: 130px; }
