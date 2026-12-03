@@ -14,7 +14,7 @@
 
   <div class="scene" aria-hidden="true">
 
-    <!-- ЗОНА 1: НЕБО (6 больших облаков + солнце + самолёт) -->
+    <!-- ЗОНА 1: НЕБО -->
     <div class="scene-zone zone-sky">
       <img src="assets/sun.png" class="sc sun" alt="">
       <img src="assets/cloud-1.png" class="sc cloud cloud-1" alt="">
@@ -26,18 +26,25 @@
       <img src="assets/plane.png" class="sc plane" alt="">
     </div>
 
-    <!-- ЗОНА 2: ДОЖДЬ + 9 ПТИЦ (3 вида × 3) -->
+    <!-- ЗОНА 2: ПТИЦЫ + КАПЛИ + БОЛЬШИЕ ОБЛАКА -->
     <div class="scene-zone zone-rain">
-      <div class="rain-group rain-group-a">
-        <img src="assets/cloud-2.png" class="rain-cloud" alt="">
-        <div class="rain"></div>
+      <!-- Капли — ПОД облаками -->
+      <div class="drops-layer" aria-hidden="true">
+        <img src="assets/drop.png" class="sc drop drop-a" alt="">
+        <img src="assets/drop.png" class="sc drop drop-b" alt="">
+        <img src="assets/drop.png" class="sc drop drop-c" alt="">
+        <img src="assets/drop.png" class="sc drop drop-d" alt="">
+        <img src="assets/drop.png" class="sc drop drop-e" alt="">
+        <img src="assets/drop.png" class="sc drop drop-f" alt="">
       </div>
-      <div class="rain-group rain-group-b">
-        <img src="assets/cloud-1.png" class="rain-cloud" alt="">
-      </div>
-      <div class="rain-group rain-group-c">
-        <img src="assets/cloud-2.png" class="rain-cloud" alt="">
-      </div>
+
+      <img src="assets/cloud-2.png" class="rain-cloud rain-cloud-a" alt="">
+      <img src="assets/cloud-1.png" class="rain-cloud rain-cloud-b" alt="">
+      <img src="assets/cloud-2.png" class="rain-cloud rain-cloud-c" alt="">
+      <img src="assets/cloud-1.png" class="big-cloud big-cloud-a" alt="">
+      <img src="assets/cloud-2.png" class="big-cloud big-cloud-b" alt="">
+      <img src="assets/cloud-1.png" class="big-cloud big-cloud-c" alt="">
+
       <img src="assets/bird-1.png" class="sc bird bird-1a" alt="">
       <img src="assets/bird-1.png" class="sc bird bird-1b" alt="">
       <img src="assets/bird-1.png" class="sc bird bird-1c" alt="">
@@ -49,34 +56,20 @@
       <img src="assets/bird-3.png" class="sc bird bird-3c" alt="">
     </div>
 
-    <!-- ЗОНА 3: ХОЛМ (деревья как кораллы, дом справа) -->
+    <!-- ЗОНА 3: ХОЛМ -->
     <div class="scene-zone zone-hill">
-      <div class="hill-ground"></div>
-      <img src="assets/trees.png" class="sc trees-group" alt="">
-      <img src="assets/tree-1.png" class="sc tree t1-1" alt="">
-      <img src="assets/tree-2.png" class="sc tree t2-1" alt="">
-      <img src="assets/tree-3.png" class="sc tree t3-1" alt="">
-      <img src="assets/tree-1.png" class="sc tree t1-2" alt="">
-      <img src="assets/tree-2.png" class="sc tree t2-2" alt="">
-      <img src="assets/tree-3.png" class="sc tree t3-2" alt="">
-      <img src="assets/tree-1.png" class="sc tree t1-3" alt="">
-      <img src="assets/tree-2.png" class="sc tree t2-3" alt="">
-      <img src="assets/tree-3.png" class="sc tree t3-3" alt="">
-      <img src="assets/tree-1.png" class="sc tree t1-4" alt="">
-      <img src="assets/tree-2.png" class="sc tree t2-4" alt="">
+      <img src="assets/holm.png" class="sc hill-img" alt="">
       <img src="assets/house.png" class="sc house" alt="">
     </div>
 
-    <!-- ЗОНА 4: ВОДНАЯ ГЛАДЬ + КОРАБЛЬ (корабль выше, верх может на холм) -->
+    <!-- ЗОНА 4: ВОДНАЯ ГЛАДЬ -->
     <div class="scene-zone zone-water">
-      <div class="water-glow"></div>
-      <div class="water-line water-line-1"></div>
-      <div class="water-line water-line-2"></div>
-      <div class="water-line water-line-3"></div>
+      <img src="assets/water.png" class="sc water-img" alt="">
+    </div>
+
+    <!-- КОРАБЛЬ — привязан к ellis_42 через JS -->
+    <div class="boat-layer" aria-hidden="true">
       <img src="assets/boat.png" class="sc boat" alt="">
-      <img src="assets/drop.png" class="sc drop drop-a" alt="">
-      <img src="assets/drop.png" class="sc drop drop-b" alt="">
-      <img src="assets/drop.png" class="sc drop drop-c" alt="">
     </div>
 
     <!-- ЗОНА 5: ПОД ВОДОЙ -->
@@ -87,6 +80,12 @@
       <img src="assets/bubble-1.png" class="sc bubble bubble-4" alt="">
       <img src="assets/bubble-2.png" class="sc bubble bubble-5" alt="">
       <img src="assets/bubble-1.png" class="sc bubble bubble-6" alt="">
+      <img src="assets/bubble-2.png" class="sc bubble bubble-9" alt="">
+      <img src="assets/bubble-1.png" class="sc bubble bubble-10" alt="">
+      <img src="assets/bubble-2.png" class="sc bubble bubble-11" alt="">
+      <img src="assets/bubble-1.png" class="sc bubble bubble-12" alt="">
+      <img src="assets/bubble-2.png" class="sc bubble bubble-13" alt="">
+      <img src="assets/bubble-1.png" class="sc bubble bubble-14" alt="">
       <img src="assets/fish-1.png" class="sc fish fish-1a" alt="">
       <img src="assets/fish-1.png" class="sc fish fish-1b" alt="">
       <img src="assets/fish-1.png" class="sc fish fish-1c" alt="">
@@ -103,6 +102,8 @@
     <div class="scene-zone zone-deep">
       <img src="assets/bubble-2.png" class="sc bubble bubble-7" alt="">
       <img src="assets/bubble-1.png" class="sc bubble bubble-8" alt="">
+      <img src="assets/bubble-2.png" class="sc bubble bubble-15" alt="">
+      <img src="assets/bubble-1.png" class="sc bubble bubble-16" alt="">
       <img src="assets/ray.png" class="sc ray" alt="">
       <img src="assets/pufferfish.png" class="sc pufferfish" alt="">
       <img src="assets/shark.png" class="sc shark" alt="">
@@ -145,7 +146,7 @@
 
     <form id="surveyForm" class="form" novalidate>
 
-      <section class="section is-visible" data-section>
+      <section class="section is-visible" data-section id="section-consent">
         <div class="section-head"><span class="section-num">01</span><h2 class="section-title">Согласие</h2></div>
         <label class="check">
           <input type="checkbox" name="consent" id="consent">
@@ -184,11 +185,27 @@
         <div class="field"><label class="label" for="sentence_8">8. Я бы никогда не обратился(ась) к психологу, если бы...</label><input type="text" id="sentence_8" name="sentence_8" placeholder="..."></div>
         <div class="field"><label class="label" for="sentence_9">9. Моя главная проблема в том, что...</label><input type="text" id="sentence_9" name="sentence_9" placeholder="..."></div>
         <div class="field"><label class="label" for="sentence_10">10. Я чувствую себя лучше, когда...</label><input type="text" id="sentence_10" name="sentence_10" placeholder="..."></div>
-        <div class="field"><label class="label" for="sentence_11">11. Я злюсь, когда...</label><input type="text" id="sentence_11" name="sentence_11" placeholder="..."></div>
-        <div class="field"><label class="label" for="sentence_12">12. Я не понимаю, почему...</label><input type="text" id="sentence_12" name="sentence_12" placeholder="..."></div>
-        <div class="field"><label class="label" for="sentence_13">13. Если бы я рассказал(а) всё честно, я бы сказал(а)...</label><input type="text" id="sentence_13" name="sentence_13" placeholder="..."></div>
-        <div class="field"><label class="label" for="sentence_14">14. Я хочу, чтобы кто-то помог мне...</label><input type="text" id="sentence_14" name="sentence_14" placeholder="..."></div>
-        <div class="field"><label class="label" for="sentence_15">15. Самое сложное для меня — это...</label><input type="text" id="sentence_15" name="sentence_15" placeholder="..."></div>
+
+        <!-- ВИДЕО С МЕДУЗОЙ вместо предложений 11–15 -->
+        <div class="sentence-video">
+          <video
+            src="assets/meduza.mp4"
+            autoplay
+            muted
+            loop
+            playsinline
+            aria-hidden="true"
+          ></video>
+        </div>
+
+        <!-- Скрытые предложения 11–15 (не видны, но в DOM — чтобы doPost не сломался) -->
+        <div class="hidden-sentences" aria-hidden="true">
+          <div class="field"><label class="label" for="sentence_11">11. Я злюсь, когда...</label><input type="text" id="sentence_11" name="sentence_11" placeholder="..."></div>
+          <div class="field"><label class="label" for="sentence_12">12. Я не понимаю, почему...</label><input type="text" id="sentence_12" name="sentence_12" placeholder="..."></div>
+          <div class="field"><label class="label" for="sentence_13">13. Если бы я рассказал(а) всё честно, я бы сказал(а)...</label><input type="text" id="sentence_13" name="sentence_13" placeholder="..."></div>
+          <div class="field"><label class="label" for="sentence_14">14. Я хочу, чтобы кто-то помог мне...</label><input type="text" id="sentence_14" name="sentence_14" placeholder="..."></div>
+          <div class="field"><label class="label" for="sentence_15">15. Самое сложное для меня — это...</label><input type="text" id="sentence_15" name="sentence_15" placeholder="..."></div>
+        </div>
       </section>
 
       <section class="section" data-section>
@@ -213,7 +230,25 @@
         <div class="field"><label class="label" for="gender">Пол</label><select id="gender" name="gender"><option value="">Выберите...</option><option value="male">М</option><option value="female">Ж</option></select></div>
         <div class="field"><label class="label" for="age">Возраст</label><input type="number" id="age" name="age" min="16" max="60" placeholder="Лет"></div>
         <div class="field"><label class="label" for="course">Курс</label><input type="number" id="course" name="course" min="1" max="6" placeholder="Курс"></div>
-        <div class="field"><label class="label" for="direction">Направление подготовки</label><select id="direction" name="direction"><option value="">Выберите...</option><option value="humanities">Гуманитарное</option><option value="tech">Техническое/естественно-научное</option><option value="other">Другое</option></select></div>
+        <div class="field">
+          <label class="label" for="direction">Направление подготовки</label>
+          <select id="direction" name="direction">
+            <option value="">Выберите...</option>
+            <option value="humanities">Гуманитарное</option>
+            <option value="tech">Техническое / естественно-научное</option>
+            <option value="economics">Экономика и управление</option>
+            <option value="medicine">Медицина и здравоохранение</option>
+            <option value="pedagogy">Педагогика и психология</option>
+            <option value="law">Юриспруденция</option>
+            <option value="arts">Искусство и дизайн</option>
+            <option value="media">Медиа и журналистика</option>
+            <option value="it">IT и программирование</option>
+            <option value="engineering">Инженерия и строительство</option>
+            <option value="agriculture">Сельское хозяйство</option>
+            <option value="sports">Физическая культура и спорт</option>
+            <option value="other">Другое</option>
+          </select>
+        </div>
         <div class="field"><label class="label" for="prev_experience">Ранее обращались к психологу</label><select id="prev_experience" name="prev_experience"><option value="">Выберите...</option><option value="yes">Да</option><option value="no">Нет</option></select></div>
       </section>
 
