@@ -204,6 +204,49 @@ window.addEventListener('scroll', () => {
 window.addEventListener('load', updateScrollEffects);
 
 // ============================================================
+// ПРИВЯЗКА КОРАБЛЯ К 42-МУ ВОПРОСУ ЭЛЛИСА
+// И КАПЕЛЬ К СЕКЦИИ СОГЛАСИЯ
+// ============================================================
+function positionDynamicLayers() {
+  // Корабль: на высоту ellis_42
+  const target = document.querySelector('.question[data-name="ellis_42"]');
+  const boatLayer = document.querySelector('.boat-layer');
+  if (target && boatLayer) {
+    const rect = target.getBoundingClientRect();
+    const boat = boatLayer.querySelector('.boat');
+    if (boat) {
+      const boatH = boat.offsetHeight || 400;
+      const top = rect.top + window.scrollY + rect.height / 2 - boatH / 2;
+      boatLayer.style.top = top + 'px';
+    }
+  }
+
+  // Капли: на высоту секции согласия
+  const consent = document.getElementById('section-consent');
+  const dropsLayer = document.querySelector('.drops-layer');
+  if (consent && dropsLayer) {
+    const rect = consent.getBoundingClientRect();
+    const top = rect.top + window.scrollY - 150;
+    dropsLayer.style.top = top + 'px';
+    dropsLayer.style.height = '300px';
+  }
+}
+
+window.addEventListener('load', positionDynamicLayers);
+window.addEventListener('resize', positionDynamicLayers);
+
+let dynTicking = false;
+window.addEventListener('scroll', () => {
+  if (!dynTicking) {
+    window.requestAnimationFrame(() => {
+      positionDynamicLayers();
+      dynTicking = false;
+    });
+    dynTicking = true;
+  }
+}, { passive: true });
+
+// ============================================================
 // СБОР И ОТПРАВКА
 // ============================================================
 function collectFormData() {
