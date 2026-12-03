@@ -2,6 +2,10 @@
 // ЗАМЕНИ НА СВОЙ URL ИЗ GOOGLE APPS SCRIPT
 // ============================================================
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyof-R6BY-BWUlkQbZM6s3qhTHDIDR15_nLSslQbvtksh8lwJpYSrsqiMoV00CtHaAw/exec";
+// ============================================================
+// ЗАМЕНИ НА СВОЙ URL ИЗ GOOGLE APPS SCRIPT
+// ============================================================
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/ТВОЙ_ID/exec";
 
 // ============================================================
 // ЭЛЛИС: 50 ПУНКТОВ
@@ -205,10 +209,8 @@ window.addEventListener('load', updateScrollEffects);
 
 // ============================================================
 // ПРИВЯЗКА КОРАБЛЯ К 42-МУ ВОПРОСУ ЭЛЛИСА
-// (блок про капли удалён — они теперь в .zone-rain)
 // ============================================================
 function positionDynamicLayers() {
-  // Корабль: на высоту ellis_42
   const target = document.querySelector('.question[data-name="ellis_42"]');
   const boatLayer = document.querySelector('.boat-layer');
   if (target && boatLayer) {
@@ -221,6 +223,7 @@ function positionDynamicLayers() {
     }
   }
 }
+
 window.addEventListener('load', positionDynamicLayers);
 window.addEventListener('resize', positionDynamicLayers);
 
@@ -269,7 +272,7 @@ const requiredRadioGroups = [
 
 const requiredFields = [
   "open_response",
-  ...Array.from({ length: 15 }, (_, i) => `sentence_${i + 1}`),
+  ...Array.from({ length: 10 }, (_, i) => `sentence_${i + 1}`),  // только 1–10, 11–15 скрыты
   ...Array.from({ length: 6 }, (_, i) => `expect_${i + 1}`),
   "gender",
   "age",
