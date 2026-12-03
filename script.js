@@ -220,9 +220,7 @@ function positionDynamicLayers() {
       boatLayer.style.top = top + 'px';
     }
   }
-  // БЛОК ПРО КАПЛИ УДАЛЁН — они теперь в .zone-rain
 }
-
 window.addEventListener('load', positionDynamicLayers);
 window.addEventListener('resize', positionDynamicLayers);
 
