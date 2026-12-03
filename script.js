@@ -205,7 +205,7 @@ window.addEventListener('load', updateScrollEffects);
 
 // ============================================================
 // ПРИВЯЗКА КОРАБЛЯ К 42-МУ ВОПРОСУ ЭЛЛИСА
-// И КАПЕЛЬ К СЕКЦИИ СОГЛАСИЯ
+// (блок про капли удалён — они теперь в .zone-rain)
 // ============================================================
 function positionDynamicLayers() {
   // Корабль: на высоту ellis_42
@@ -220,16 +220,7 @@ function positionDynamicLayers() {
       boatLayer.style.top = top + 'px';
     }
   }
-
-  // Капли: на высоту секции согласия
-  const consent = document.getElementById('section-consent');
-  const dropsLayer = document.querySelector('.drops-layer');
-  if (consent && dropsLayer) {
-    const rect = consent.getBoundingClientRect();
-    const top = rect.top + window.scrollY - 150;
-    dropsLayer.style.top = top + 'px';
-    dropsLayer.style.height = '300px';
-  }
+  // БЛОК ПРО КАПЛИ УДАЛЁН — они теперь в .zone-rain
 }
 
 window.addEventListener('load', positionDynamicLayers);
