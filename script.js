@@ -2,10 +2,6 @@
 // ЗАМЕНИ НА СВОЙ URL ИЗ GOOGLE APPS SCRIPT
 // ============================================================
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyof-R6BY-BWUlkQbZM6s3qhTHDIDR15_nLSslQbvtksh8lwJpYSrsqiMoV00CtHaAw/exec";
-// ============================================================
-// ЗАМЕНИ НА СВОЙ URL ИЗ GOOGLE APPS SCRIPT
-// ============================================================
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/ТВОЙ_ID/exec";
 
 // ============================================================
 // ЭЛЛИС: 50 ПУНКТОВ
